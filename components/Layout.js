@@ -11,7 +11,8 @@ export default function Layout({ children, title, description, canonicalUrl }) {
       <Head>
         <title>{title || 'Rohit Hegde - Digital Mind'}</title>
         <meta name="description" content={description || 'Exploring the intersection of finance, technology, and creativity.'} />
-        <link rel="icon" href="/favicon.ico" />
+         <meta name="impact-site-verification" value="ba647499-48ae-4b4f-8e85-69e01bc5a9a5" />
+          <link rel="icon" href="/favicon.ico" />
         
         {/* New: Canonical URL tag */}
         {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
