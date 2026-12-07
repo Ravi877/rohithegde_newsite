@@ -1,147 +1,164 @@
-// pages/index.js
-import { useState, useEffect } from 'react';
-import Layout from '../components/Layout';
 import Link from 'next/link';
-import Image from 'next/image';
-import { getAllPosts } from '../lib/blog';
+import { ArrowRight, Calendar, Compass, MapPin, Mountain, Wallet } from 'lucide-react';
+import Layout from '../components/Layout';
+import MountainHeroIllustration from '../components/MountainHeroIllustration';
+import TripCard from '../components/TripCard';
+import { SITE_PROFILE } from '../data/trips';
+import { computeOverallDashboard, formatINR, getAllTripsChronological } from '../lib/trips';
 
-export default function Home({ recentPosts }) {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [particles, setParticles] = useState([]);
-
-  useEffect(() => {
-    const newParticles = Array.from({ length: 50 }).map(() => ({
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 3 + 1,
-      depth: Math.random() * 3 + 1,
-    }));
-    setParticles(newParticles);
-  }, []);
-
-  useEffect(() => {
-    const handleMouseMove = (event) => {
-      setMousePosition({ x: event.clientX, y: event.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  useEffect(() => {
-    const elements = document.querySelectorAll('.stagger-animation');
-    elements.forEach((el, index) => {
-      el.style.animationDelay = `${index * 150}ms`;
-      el.classList.add('animate-fade-in-up');
-    });
-  }, []);
-
+export default function Home({ trips, dashboard }) {
   return (
     <Layout
-      title="Rohit Hegde - Digital Mind"
-      description="Exploring the intersection of finance, technology, and creativity through a digital lens."
+      title={SITE_PROFILE.siteTitle}
+      description="Hello, I'm Rohit. Collecting mountains, memories and stories, one journey at a time."
     >
-      <div className="min-h-screen bg-dark-navy text-white relative overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-50">
-          {particles.map((p, i) => {
-            const moveX = (mousePosition.x / (window.innerWidth || 1) - 0.5) * p.depth * 20;
-            const moveY = (mousePosition.y / (window.innerHeight || 1) - 0.5) * p.depth * 20;
-            return (
-              <div
-                key={i}
-                className="absolute rounded-full bg-bright-blue/30"
-                style={{
-                  left: `${p.x}%`,
-                  top: `${p.y}%`,
-                  width: `${p.size}px`,
-                  height: `${p.size}px`,
-                  transform: `translate(${moveX}px, ${moveY}px)`,
-                  transition: 'transform 0.2s ease-out',
-                }}
-              />
-            );
-          })}
-        </div>
-        
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-            <div className="w-[500px] h-[500px] bg-glow-blue rounded-full blur-[150px] animate-float" />
-        </div>
+      {/* 1. ILLUSTRATED HIMALAYAN MOUNTAIN HERO (Inspired by attached screenshot) */}
+      <MountainHeroIllustration />
 
-        <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-4xl">
-            <h1 className="text-5xl md:text-7xl font-extrabold text-lightest-slate mb-4">
-                <span className="stagger-animation">Digital</span>{' '}
-                <span className="stagger-animation">Mind.</span>{' '}
-                <span className="stagger-animation">Creative</span>{' '}
-                <span className="stagger-animation">Insights.</span>
-            </h1>
+      {/* 2. CLEAN TRAVEL SNAPSHOT STRIP (ACTUAL RECORDED DATA ONLY) */}
+      <section className="bg-navy-900 border-y border-mountain-500/20">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-mountain-400">
+                <Compass className="h-3.5 w-3.5 text-burnt-500" />
+                <span>Journeys</span>
+              </div>
+              <div className="font-editorial text-4xl sm:text-5xl text-white">
+                {dashboard.numberOfTrips}
+              </div>
+              <p className="text-xs text-skycyan/65">Documented mountain trips</p>
+            </div>
 
-            <p className="text-lg md:text-xl text-light-slate mb-8 max-w-2xl mx-auto stagger-animation">
-              I'm Rohit Hegde. I explore the intersection of{' '}
-              <span className="font-bold text-bright-blue">Finance</span>,{' '}
-              <span className="font-bold text-bright-blue">Technology</span>, and{' '}
-              <span className="font-bold text-bright-blue">Creativity</span> to build a smarter future.
-            </p>
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-mountain-400">
+                <Calendar className="h-3.5 w-3.5 text-burnt-500" />
+                <span>Days Travelled</span>
+              </div>
+              <div className="font-editorial text-4xl sm:text-5xl text-white">
+                {dashboard.totalDays}
+              </div>
+              <p className="text-xs text-skycyan/65">9 + 10 + 11 days on the road</p>
+            </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center stagger-animation">
-              <Link href="/blog" className="px-8 py-3 bg-bright-blue text-dark-navy font-bold rounded-md transition-all duration-300 transform hover:scale-105 hover:shadow-[0_0_20px_#00bfff] shadow-lg">
-                Enter the Blog
-              </Link>
-              <a href="https://info.rohithegde.in" target="_blank" rel="noopener noreferrer" className="px-8 py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-md transition-all duration-300 backdrop-blur-sm border border-white/30">
-                About Me
-              </a>
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-mountain-400">
+                <MapPin className="h-3.5 w-3.5 text-burnt-500" />
+                <span>Places Explored</span>
+              </div>
+              <div className="font-editorial text-4xl sm:text-5xl text-white">
+                {dashboard.uniquePlacesCount}
+              </div>
+              <p className="text-xs text-skycyan/65">Passes, valleys, trails &amp; cities</p>
+            </div>
+
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-mountain-400">
+                <Wallet className="h-3.5 w-3.5 text-burnt-500" />
+                <span>Total Logged Spend</span>
+              </div>
+              <div className="font-editorial text-4xl sm:text-5xl text-white">
+                {formatINR(dashboard.totalExpenditure)}
+              </div>
+              <p className="text-xs text-skycyan/65">Tracked across all 3 trips</p>
             </div>
           </div>
         </div>
-        
-        <div className="relative z-10 py-24 px-4 sm:px-6 lg:px-8 bg-dark-navy/80 backdrop-blur-sm">
-            <div className="max-w-7xl mx-auto">
-                <h2 className="text-4xl font-bold text-white mb-12 text-center">Latest from the Digital Mind</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {recentPosts.map((post, i) => (
-                        <PostCard key={post.slug} post={post} index={i} />
-                    ))}
-                </div>
+      </section>
+
+      {/* 3. FEATURED JOURNEYS SHOWCASE */}
+      <section className="py-20 lg:py-28 bg-offwhite text-navy-900">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-burnt-600">
+                <Mountain className="h-4 w-4" />
+                <span>My Journeys</span>
+              </div>
+              <h2 className="font-editorial text-3xl sm:text-5xl font-medium text-navy-900 leading-tight">
+                Three Himalayan Chapters So Far
+              </h2>
+              <p className="text-sm sm:text-base text-slateInk leading-relaxed">
+                From sub-zero snow tents in Kedarkantha to scooter rides through Himachal passes and unexpected tea
+                conversations in Darjeeling.
+              </p>
             </div>
+
+            <Link
+              href="/journeys"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-burnt-600 hover:text-navy-900 transition-colors shrink-0"
+            >
+              <span>View All Journeys</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {trips.map((trip) => (
+              <TripCard key={trip.slug} trip={trip} />
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
+
+      {/* 4. QUICK EXPLORE: INTERACTIVE MAP & EXPENSE TRACKER LINKS */}
+      <section className="py-16 lg:py-20 bg-navy-950 border-t border-mountain-500/20">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <Link
+              href="/travel-map"
+              className="group rounded-xl border border-mountain-500/25 bg-navy-900 p-8 space-y-3 transition-all hover:border-burnt-500/70"
+            >
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-mountain-400">
+                Interactive Route Archive
+              </span>
+              <h3 className="font-editorial text-3xl text-white group-hover:text-burnt-400 transition-colors">
+                Explore the Travel Map
+              </h3>
+              <p className="text-sm text-skycyan/75 leading-relaxed">
+                Click markers across Uttarakhand, Himachal Pradesh, and Sikkim &amp; Darjeeling to inspect routes,
+                dates, and stops explored.
+              </p>
+              <div className="pt-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-burnt-500">
+                <span>Open Travel Map</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </div>
+            </Link>
+
+            <Link
+              href="/expenses"
+              className="group rounded-xl border border-mountain-500/25 bg-navy-900 p-8 space-y-3 transition-all hover:border-burnt-500/70"
+            >
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-mountain-400">
+                Transparent Trip Ledger
+              </span>
+              <h3 className="font-editorial text-3xl text-white group-hover:text-burnt-400 transition-colors">
+                My Travel Expenses ({formatINR(dashboard.totalExpenditure)})
+              </h3>
+              <p className="text-sm text-skycyan/75 leading-relaxed">
+                Compare spending across all {dashboard.numberOfTrips} trips and {dashboard.totalDays} days — flights,
+                stays, food, transport, and gear in INR (₹).
+              </p>
+              <div className="pt-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-burnt-500">
+                <span>Open Expense Dashboard</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
     </Layout>
   );
 }
 
-function PostCard({ post, index }) {
-    return (
-        <Link 
-            href={`/blog/${post.slug}`} 
-            className="stagger-animation group block bg-gray-800/40 rounded-lg overflow-hidden shadow-lg border border-white/10 transition-all duration-300 card-glow"
-        >
-            <div className="relative w-full h-48 overflow-hidden">
-                <Image
-                    src={post.image || '/images/uploads/default-post-image.jpg'}
-                    alt={post.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-            </div>
-            <div className="p-6">
-                <p className="text-xs text-bright-blue mb-2 font-semibold uppercase tracking-wider">{post.category || 'Insight'}</p>
-                <h3 className="text-lg font-bold text-lightest-slate mb-3 line-clamp-2 group-hover:text-bright-blue transition-colors">
-                    {post.title}
-                </h3>
-                <p className="text-light-slate text-sm line-clamp-2">
-                    {post.description}
-                </p>
-            </div>
-        </Link>
-    );
-}
-
 export async function getStaticProps() {
-  const allPosts = getAllPosts();
-  const recentPosts = allPosts.slice(0, 3);
+  const trips = getAllTripsChronological();
+  const dashboard = computeOverallDashboard();
+
   return {
     props: {
-      recentPosts,
+      trips,
+      dashboard,
     },
   };
 }

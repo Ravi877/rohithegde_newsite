@@ -1,21 +1,95 @@
-/* styles/globals.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #0B2347;
+    color: #F7FAFC;
+  }
+
   body {
-    @apply bg-dark-navy text-light-slate;
+    @apply bg-navy-900 text-offwhite antialiased selection:bg-burnt-500/30 selection:text-white;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Newsreader', Georgia, serif;
+    letter-spacing: -0.015em;
   }
 }
 
-/* For Staggered Animations */
-.stagger-animation {
-  opacity: 0;
-  animation-fill-mode: forwards;
+/* Gentle animated clouds, birds & lantern shimmer for the Mountain Hero */
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translateX(-24px);
+  }
+  50% {
+    transform: translateX(28px);
+  }
+  100% {
+    transform: translateX(-24px);
+  }
 }
 
-/* For the glowing card effect on hover */
-.card-glow:hover {
-  box-shadow: 0 0 20px rgba(0, 191, 255, 0.4), 0 0 5px rgba(0, 191, 255, 0.3);
+@keyframes cloudDriftReverse {
+  0% {
+    transform: translateX(20px);
+  }
+  50% {
+    transform: translateX(-24px);
+  }
+  100% {
+    transform: translateX(20px);
+  }
+}
+
+@keyframes birdGlide {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(18px, -8px);
+  }
+}
+
+@keyframes tentGlow {
+  0%, 100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUpSmooth {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 22s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloudDriftReverse 28s ease-in-out infinite;
+}
+
+.animate-bird-glide {
+  animation: birdGlide 9s ease-in-out infinite;
+}
+
+.animate-tent-glow {
+  animation: tentGlow 4s ease-in-out infinite;
+}
+
+.reveal-up {
+  animation: fadeUpSmooth 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

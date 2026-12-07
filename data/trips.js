@@ -1,0 +1,696 @@
+/**
+ * Rohit Hegde — Personal Travel Archive & Expense Ledger
+ * ------------------------------------------------------
+ * HOW TO ADD A NEW TRIP:
+ * 1. Duplicate one trip object in `TRIPS` below and assign a unique `slug` & `order`.
+ * 2. Drop your photos into `public/images/trips/<slug>/` and update `coverImage` & `gallery`.
+ * 3. Add `mapCoords` ({ lat, lng }) and `placesVisited`.
+ * 4. Add `itinerary` days and actual INR `expenses.items`.
+ * 5. Overall Travel Dashboard (`/expenses`), Travel Map (`/travel-map`), and Homepage stats
+ *    update automatically from `lib/trips.js`.
+ */
+
+export const UNIFIED_EXPENSE_CATEGORIES = [
+  'Flights',
+  'Transport & Fuel',
+  'Stay & Trek Booking',
+  'Food',
+  'Shopping & Gear',
+  'Sightseeing & Permits',
+  'Other',
+];
+
+export const SITE_PROFILE = {
+  ownerName: 'Rohit Hegde',
+  siteTitle: 'Rohit Hegde — Mountain Adventures & Personal Travel Journal',
+  heroHeading: "Hello, I'm Rohit.",
+  heroTagline: 'Collecting mountains, memories and stories, one journey at a time.',
+  aboutMeUrl: 'https://info.rohithegde.in',
+  profileImage: '/images/uploads/HomeProfile_image.jpeg',
+  aboutParagraphs: [
+    "My name is Rohit Hegde. I'm from Karnataka, India. I'm someone who enjoys travelling, exploring unfamiliar places, meeting new people, and experiencing life outside my usual routine.",
+    'I have a special connection with mountains, trekking, nature, and road journeys. I enjoy solo travelling because it gives me the freedom to explore at my own pace, meet strangers, make unexpected memories, and figure things out along the way.',
+    "I'm not a professional travel blogger or a travel agency. I'm simply someone who loves travelling and wants to document the places I've visited and the experiences I've collected.",
+    'My travel philosophy is simple: pack a bag, take the first step, and figure out the rest along the way.',
+  ],
+  travelPassions: [
+    'Solo travelling',
+    'Trekking and hiking',
+    'Mountains and high-altitude destinations',
+    'Camping and outdoor experiences',
+    'Exploring local places and cultures',
+    'Meeting new people',
+    'Capturing memories through photography',
+  ],
+};
+
+export const TRIPS = [
+  {
+    slug: 'kedarkantha-december-2025',
+    order: 1,
+    tripCode: 'TRIP 01',
+    title: 'Kedarkantha Winter Trek',
+    destination: 'Kedarkantha, Uttarakhand',
+    region: 'Garhwal Himalayas, Uttarakhand',
+    dateLabel: 'December 13–21, 2025',
+    startDate: '2025-12-13',
+    endDate: '2025-12-21',
+    durationDays: 9,
+    nights: 8,
+    travelStyle: 'Solo Travel • Group Trek',
+    startingLocation: 'Bengaluru',
+    endingLocation: 'Yesvantpur (YPR), Bengaluru',
+    // Map coordinates & pin color
+    mapPin: {
+      lat: 31.0226,
+      lng: 78.1718,
+      xPercent: 40.5,
+      yPercent: 20.5,
+      color: '#F27D42',
+      label: 'Kedarkantha / Uttarakhand',
+    },
+    coverImage: '/images/trips/kedarkantha-cover.jpg',
+    shortIntro:
+      'My first solo mountain adventure and first flight experience — trekking to ~12,500 ft in freezing -5°C to -8°C snow and camping under Himalayan winter skies.',
+    tripFacts: [
+      'First flight: Bengaluru to Dehradun',
+      'Travelled from Dehradun to Sankri',
+      'Completed the Kedarkantha trekking experience',
+      'Experienced temperatures around -5°C to -8°C',
+      'Stayed in tents during the trek',
+      'Reached approximately 12,500 ft',
+      'Experienced breathlessness at altitude',
+    ],
+    hostelsAndStays: [
+      'Base & mountain camps in tents along the Kedarkantha trail (Dec 14–18)',
+    ],
+    story: [
+      {
+        heading: 'First Flight, First Snow, First Mountain Summit',
+        paragraphs: [
+          'December 13–21, 2025 marked my first solo mountain adventure — and also my very first flight experience, flying from Bengaluru to Dehradun before heading into the Garhwal hills toward Sankri for the Kedarkantha group trek.',
+          'Once on the trail, everything shifted quickly: steep winter forest climbs, snow under my boots, and pitching into tents where night temperatures dropped to around -5°C to -8°C.',
+        ],
+        image: '/images/trips/kedarkantha-summit.jpg',
+        imageCaption: 'High snow ridge near ~12,500 ft in winter sunlight (placeholder cover — replace with personal trek photo)',
+      },
+      {
+        heading: 'Testing Myself at ~12,500 Feet',
+        paragraphs: [
+          'Climbing to roughly 12,500 feet brought real physical challenge — including experiencing breathlessness at altitude for the first time. Pushing through the cold mornings and reaching the ridge changed how I thought about travelling.',
+          'After wrapping up the trek and descending back toward Delhi for the long train journey home to Yesvantpur (YPR), I knew this wouldn’t be my last time in the Himalayas.',
+        ],
+      },
+    ],
+    placesVisited: [
+      {
+        name: 'Dehradun',
+        category: 'Gateway',
+        note: 'Arrived here on my first ever flight from Bengaluru before continuing into the mountains.',
+        lat: 30.3165,
+        lng: 78.0322,
+      },
+      {
+        name: 'Sankri',
+        category: 'Base Village',
+        note: 'Mountain village in Uttarkashi serving as the base camp for the Kedarkantha winter trek.',
+        lat: 31.0748,
+        lng: 78.1862,
+      },
+      {
+        name: 'Kedarkantha (~12,500 ft)',
+        category: 'Summit & Camps',
+        note: 'Snow trail, sub-zero tent stays (-5°C to -8°C), and summit push to ~12,500 ft.',
+        lat: 31.0226,
+        lng: 78.1718,
+      },
+      {
+        name: 'Delhi → Yesvantpur (YPR)',
+        category: 'Return Rail Leg',
+        note: 'Travelled down from the trek to Delhi and boarded the two-day train back to Bengaluru (YPR).',
+        lat: 28.6139,
+        lng: 77.209,
+      },
+    ],
+    itinerary: [
+      {
+        day: 1,
+        date: 'Dec 13, 2025',
+        location: 'Bengaluru → Dehradun',
+        activities: ['First flight experience from Bengaluru to Dehradun'],
+        travelDetails: 'Flight (Bengaluru to Dehradun)',
+        notes: 'The very start of my solo mountain travel journey and my first time flying.',
+        photos: [],
+      },
+      {
+        day: 2,
+        date: 'Dec 14, 2025',
+        location: 'Dehradun → Sankri',
+        activities: ['Mountain road transfer from Dehradun to Sankri base village'],
+        travelDetails: 'Road drive into Uttarkashi hills',
+        notes: 'Reached Sankri and prepared gear for the snow trek ahead.',
+        photos: [],
+      },
+      {
+        day: 3,
+        date: 'Dec 15, 2025',
+        location: 'Kedarkantha Trail',
+        activities: ['Trek day 1 — ascending through pine forests into camp', 'Tent stay in winter cold'],
+        travelDetails: 'On foot (Group trek)',
+        notes: 'First night camping in tents in freezing Himalayan weather.',
+        photos: [],
+      },
+      {
+        day: 4,
+        date: 'Dec 16, 2025',
+        location: 'Higher Camp, Kedarkantha',
+        activities: ['Trek day 2 — gaining altitude across snow-covered slopes', 'Camped in temperatures around -5°C to -8°C'],
+        travelDetails: 'On foot',
+        notes: 'Felt the bite of sub-zero tent nights and thinning mountain air.',
+        photos: [],
+      },
+      {
+        day: 5,
+        date: 'Dec 17, 2025',
+        location: 'Kedarkantha Summit (~12,500 ft)',
+        activities: ['Trek day 3 — reached approximately 12,500 ft', 'Experienced breathlessness at altitude'],
+        travelDetails: 'On foot (Summit push & descent to camp)',
+        notes: 'Steepest mental and physical test at altitude — breathlessness made every step deliberate.',
+        photos: ['/images/trips/kedarkantha-summit.jpg'],
+      },
+      {
+        day: 6,
+        date: 'Dec 18, 2025',
+        location: 'Trail → Sankri → Delhi',
+        activities: ['Final trek descent and onward road journey toward Delhi'],
+        travelDetails: 'Trek descent + overnight road travel to Delhi',
+        notes: 'Wrapped up the mountain leg and headed south toward Delhi.',
+        photos: [],
+      },
+      {
+        day: 7,
+        date: 'Dec 19, 2025',
+        location: 'Delhi → Train to YPR',
+        activities: ['Boarded train from Delhi toward Yesvantpur (YPR)'],
+        travelDetails: 'Train (Delhi to YPR)',
+        notes: 'Transitioned from sub-zero mountains to long-distance Indian Railways.',
+        photos: [],
+      },
+      {
+        day: 8,
+        date: 'Dec 20, 2025',
+        location: 'Onboard Train',
+        activities: ['Full day train journey southward'],
+        travelDetails: 'Train journey',
+        notes: 'Quiet miles across the country reflecting on my first Himalayan trek.',
+        photos: [],
+      },
+      {
+        day: 9,
+        date: 'Dec 21, 2025',
+        location: 'Yesvantpur (YPR), Bengaluru',
+        activities: ['Arrived at YPR'],
+        travelDetails: 'Train arrival',
+        notes: 'Back home in Bengaluru after 9 days across snow, tents, and rails.',
+        photos: [],
+      },
+    ],
+    personalNotes: {
+      bestMoments: [
+        'Reaching ~12,500 ft on my very first mountain trek.',
+        'Waking up inside a tent surrounded by snow at -5°C to -8°C.',
+      ],
+      unexpectedExperiences: [
+        'Experiencing genuine altitude breathlessness for the first time and learning how slowly the body adapts.',
+      ],
+      peopleIMet: [
+        'Fellow trekkers on the Kedarkantha group trek.',
+      ],
+      placesILoved: [
+        'Sankri mountain village and the snowy campsites along the Kedarkantha ridge.',
+      ],
+      challenges: [
+        'Freezing -5°C to -8°C tent nights and breathlessness near ~12,500 ft.',
+      ],
+      lessonsLearned: [
+        'Pace your breathing at altitude and layer properly before nightfall in winter camps.',
+      ],
+      doDifferently: [
+        'Note down individual day-by-day camp names and keep spare warm gloves handy for dawn climbs.',
+      ],
+    },
+    expenses: {
+      budget: null,
+      items: [
+        {
+          id: 'ked-1',
+          category: 'Group Booking',
+          unifiedCategory: 'Stay & Trek Booking',
+          amount: 5000,
+          details: 'Group trek package booking for Kedarkantha',
+        },
+        {
+          id: 'ked-2',
+          category: 'Flight',
+          unifiedCategory: 'Flights',
+          amount: 7400,
+          details: 'First flight: Bengaluru to Dehradun (Dec 13)',
+        },
+        {
+          id: 'ked-3',
+          category: 'Train',
+          unifiedCategory: 'Transport & Fuel',
+          amount: 2500,
+          details: 'Return train journey from Delhi to Yesvantpur (YPR)',
+        },
+        {
+          id: 'ked-4',
+          category: 'Shopping + Rent',
+          unifiedCategory: 'Shopping & Gear',
+          amount: 9450,
+          details: 'Winter trekking gear purchases and rental equipment',
+        },
+        {
+          id: 'ked-5',
+          category: 'Stay',
+          unifiedCategory: 'Stay & Trek Booking',
+          amount: 500,
+          details: 'Additional transit stay expense',
+        },
+        {
+          id: 'ked-6',
+          category: 'Local Travel',
+          unifiedCategory: 'Transport & Fuel',
+          amount: 1765,
+          details: 'Local transfers and Dehradun–Sankri–Delhi road segments',
+        },
+        {
+          id: 'ked-7',
+          category: 'Food',
+          unifiedCategory: 'Food',
+          amount: 2500,
+          details: 'Meals, tea, and snacks across the 9-day journey',
+        },
+      ],
+    },
+    gallery: [
+      {
+        src: '/images/trips/kedarkantha-cover.jpg',
+        caption: 'Snow-covered winter forest camp visual placeholder — replace with personal Kedarkantha photos',
+        location: 'Kedarkantha Trail, Uttarakhand',
+      },
+      {
+        src: '/images/trips/kedarkantha-summit.jpg',
+        caption: 'High winter snow ridge visual placeholder (~12,500 ft) — replace with personal summit photos',
+        location: 'Kedarkantha Summit Ridge',
+      },
+    ],
+  },
+
+  {
+    slug: 'himachal-pradesh-2026',
+    order: 2,
+    tripCode: 'TRIP 02',
+    title: 'Himachal Solo Roads & Valleys',
+    destination: 'Himachal Pradesh',
+    region: 'Manali, Kasol & Tosh, Himachal Pradesh',
+    dateLabel: 'May 29 – June 7, 2026',
+    startDate: '2026-05-29',
+    endDate: '2026-06-07',
+    durationDays: 10,
+    nights: 9,
+    travelStyle: 'Solo Travel',
+    startingLocation: 'Bengaluru → Delhi → Manali',
+    endingLocation: 'Delhi → Bengaluru',
+    mapPin: {
+      lat: 32.2432,
+      lng: 77.1892,
+      xPercent: 36.2,
+      yPercent: 16.2,
+      color: '#58BDCA',
+      label: 'Himachal Pradesh (Manali • Kasol • Tosh)',
+    },
+    coverImage: '/images/trips/himachal-cover.jpg',
+    shortIntro:
+      'A 10-day solo journey exploring Manali, Kasol, and Tosh — riding a rented scooter across mountain passes, trekking to waterfalls, and living out of hostels.',
+    tripFacts: [
+      '10-day independent solo journey across Delhi, Manali, Lahaul, and Parvati Valley',
+      'Rented a scooter in Manali to ride through Atal Tunnel, Solang, Koksar, Sissu, and Sethan',
+      'Visited 20 distinct landmarks, passes, valleys, and waterfalls',
+      'Stayed across 4 backpacker hostels in Manali, Kasol, and Tosh',
+    ],
+    hostelsAndStays: [
+      'Whoopers Hostel, Manali',
+      'Trippy Turtles Hostel, Manali',
+      'Madpackers Hostel, Kasol',
+      'Whoopers Hostel, Tosh',
+    ],
+    story: [
+      {
+        heading: 'Two Wheels & High Passes Around Manali',
+        paragraphs: [
+          'This 10-day solo trip began with a flight to Delhi, a stop at Akshardham, and an overnight bus up to Manali. Arriving in the hills on May 30, I rented a scooter — giving myself complete freedom to move at my own pace.',
+          'Over the next three days I visited Hidimba Devi Temple, Old Manali, Mall Road, rode through Solang Valley and the Atal Tunnel onto the Manali–Leh Highway into Koksar and Sissu, explored Sethan Valley and the Hampta Pass starting point, and took an HRTC bus up to Rohtang Pass.',
+        ],
+        image: '/images/trips/himachal-cover.jpg',
+        imageCaption: 'High mountain roads across Himachal Pradesh (placeholder cover — replace with personal ride photos)',
+      },
+      {
+        heading: 'Parvati Trails, Hostels & Hidden Corners',
+        paragraphs: [
+          'From June 2 onward, the journey shifted into Parvati Valley — checking into Madpackers Hostel in Kasol, walking into Katagla, exploring Kasol market and waterfalls, and heading up to Tosh via Kalga Dam.',
+          'Trekking up toward Kutla and Tosh waterfalls, stopping at German Bakery, and finding quiet spots like Shambhala while staying in Whoopers and Trippy Turtles hostels gave this trip an unforgettable rhythm before heading back via India Gate and Humayun’s Tomb in Delhi.',
+        ],
+        image: '/images/trips/himachal-waterfall.jpg',
+        imageCaption: 'Parvati Valley pine trails & mountain waterfalls (placeholder — replace with personal Tosh/Kutla photos)',
+      },
+    ],
+    placesVisited: [
+      { name: 'Akshardham, Delhi', category: 'Delhi', note: 'Visited on arrival day in Delhi before catching the overnight bus to Manali.', lat: 28.6127, lng: 77.2773 },
+      { name: 'Hidimba Devi Temple', category: 'Manali', note: 'Ancient cedar-forest temple visited on the first morning in Manali.', lat: 32.2483, lng: 77.1806 },
+      { name: 'Old Manali', category: 'Manali', note: 'Slow walks, hostels, and riverside lanes.', lat: 32.2564, lng: 77.1821 },
+      { name: 'Manali Mall Road', category: 'Manali', note: 'Evening walks through the heart of Manali town.', lat: 32.2432, lng: 77.1892 },
+      { name: 'Solang Valley', category: 'Manali–Lahaul', note: 'Scenic alpine valley along the scooter route out of Manali.', lat: 32.3161, lng: 77.1573 },
+      { name: 'Manali–Leh Highway', category: 'Highway Ride', note: 'Riding a rented scooter along one of India’s iconic mountain highways.', lat: 32.382, lng: 77.151 },
+      { name: 'Atal Tunnel', category: 'Mountain Corridor', note: 'Rode beneath the Pir Panjal range into Lahaul.', lat: 32.3642, lng: 77.133 },
+      { name: 'Koksar', category: 'Lahaul', note: 'First cold-valley village on the north side of Atal Tunnel.', lat: 32.4119, lng: 77.2356 },
+      { name: 'Sissu', category: 'Lahaul', note: 'Dramatic valley landscapes across the Chandra river.', lat: 32.4783, lng: 77.1292 },
+      { name: 'Sethan Valley', category: 'Offbeat Valley', note: 'Quiet mountain hamlet high above Manali.', lat: 32.2128, lng: 77.2439 },
+      { name: 'Hampta Pass Starting Point', category: 'Trailhead', note: 'Explored up to the Hampta Pass trailhead before returning to Manali.', lat: 32.2583, lng: 77.2856 },
+      { name: 'Rohtang Pass', category: 'High Pass', note: 'Visited Rohtang Pass via HRTC bus on June 1.', lat: 32.3716, lng: 77.2466 },
+      { name: 'Kasol', category: 'Parvati Valley', note: 'Market walks, cafes, and base at Madpackers Hostel.', lat: 32.01, lng: 77.315 },
+      { name: 'Tosh Village', category: 'Parvati Valley', note: 'Reached via Kalga Dam and stayed at Whoopers Hostel, Tosh.', lat: 32.016, lng: 77.4521 },
+      { name: 'Kutla', category: 'Trek', note: 'Mountain trek climbing above Tosh village.', lat: 32.025, lng: 77.462 },
+      { name: 'Tosh Waterfalls', category: 'Waterfall', note: 'Visited waterfalls along the Kasol–Tosh–Kutla trail.', lat: 32.019, lng: 77.454 },
+      { name: 'Shambhala', category: 'Hidden Spot', note: 'Quiet spot visited alongside German Bakery before heading back to Kasol.', lat: 32.016, lng: 77.4521 },
+      { name: 'Kalga Dam', category: 'Parvati Valley', note: 'Passed through Kalga Dam on the way up to Tosh.', lat: 32.0056, lng: 77.4484 },
+      { name: 'India Gate', category: 'Delhi', note: 'Visited on the final full day back in Delhi.', lat: 28.6129, lng: 77.2295 },
+      { name: 'Humayun’s Tomb', category: 'Delhi', note: 'Explored Mughal architecture in Delhi before the early morning return flight.', lat: 28.5933, lng: 77.2507 },
+    ],
+    itinerary: [
+      {
+        day: 1,
+        date: 'May 29, 2026',
+        location: 'Bengaluru → Delhi → Overnight Bus to Manali',
+        activities: ['Flight to Delhi', 'Visited Akshardham', 'Boarded overnight bus to Manali'],
+        travelDetails: 'Flight + Delhi transit + Overnight bus',
+        notes: 'Kicked off the 10-day solo trip.',
+        photos: [],
+      },
+      {
+        day: 2,
+        date: 'May 30, 2026',
+        location: 'Manali → Solang → Atal Tunnel → Koksar → Sissu',
+        activities: [
+          'Arrived in Manali and rented a scooter',
+          'Visited Hidimba Devi Temple, Solang Valley, Atal Tunnel, Koksar and Sissu',
+        ],
+        travelDetails: 'Rented scooter along Manali–Leh Highway',
+        notes: 'Huge riding day — crossing through Atal Tunnel on a scooter into Lahaul.',
+        photos: ['/images/trips/himachal-cover.jpg'],
+      },
+      {
+        day: 3,
+        date: 'May 31, 2026',
+        location: 'Sethan Valley & Hampta Pass Starting Point',
+        activities: ['Explored Sethan Valley and Hampta Pass starting point', 'Returned to Manali'],
+        travelDetails: 'Rented scooter',
+        notes: 'Quiet alpine roads away from the main town rush.',
+        photos: [],
+      },
+      {
+        day: 4,
+        date: 'June 1, 2026',
+        location: 'Rohtang Pass & Manali',
+        activities: ['Visited Rohtang Pass by HRTC bus', 'Stayed at Trippy Turtles Hostel'],
+        travelDetails: 'HRTC Bus',
+        notes: 'Great hostel atmosphere back in Manali.',
+        photos: [],
+      },
+      {
+        day: 5,
+        date: 'June 2, 2026',
+        location: 'Manali → Kasol & Katagla',
+        activities: ['Travelled to Kasol', 'Checked into Madpackers Hostel and explored Katagla'],
+        travelDetails: 'Intercity mountain transport',
+        notes: 'Settled into Parvati Valley and walked through quiet wooded Katagla.',
+        photos: [],
+      },
+      {
+        day: 6,
+        date: 'June 3, 2026',
+        location: 'Kasol → Kalga Dam → Tosh',
+        activities: ['Explored waterfalls and Kasol market', 'Travelled to Tosh via Kalga Dam'],
+        travelDetails: 'Local transport & walking',
+        notes: 'Checked into Whoopers Hostel, Tosh.',
+        photos: [],
+      },
+      {
+        day: 7,
+        date: 'June 4, 2026',
+        location: 'Tosh → Kutla & Tosh Waterfalls',
+        activities: ['Trek towards Kutla and Tosh waterfalls'],
+        travelDetails: 'On foot',
+        notes: 'Pine forests, mountain streams, and waterfall trails above Tosh.',
+        photos: ['/images/trips/himachal-waterfall.jpg'],
+      },
+      {
+        day: 8,
+        date: 'June 5, 2026',
+        location: 'Tosh → Shambhala → Kasol',
+        activities: ['Visited German Bakery and Shambhala', 'Travelled back to Kasol'],
+        travelDetails: 'On foot & local transfer',
+        notes: 'Slow morning in Tosh before descending back toward Kasol for the return leg.',
+        photos: [],
+      },
+      {
+        day: 9,
+        date: 'June 6, 2026',
+        location: 'Delhi (India Gate & Humayun’s Tomb)',
+        activities: ['Reached Delhi', 'Visited India Gate and Humayun’s Tomb'],
+        travelDetails: 'Overnight return to Delhi + local Delhi transit',
+        notes: 'One final day exploring Delhi landmarks before flying home.',
+        photos: [],
+      },
+      {
+        day: 10,
+        date: 'June 7, 2026',
+        location: 'Delhi → Bengaluru',
+        activities: ['Early morning flight back to Bengaluru'],
+        travelDetails: 'Flight (Delhi to Bengaluru)',
+        notes: 'Returned home after 10 days across 20 spots and 4 hostels.',
+        photos: [],
+      },
+    ],
+    personalNotes: {
+      bestMoments: [
+        'Riding a rented scooter through Atal Tunnel onto the Manali–Leh Highway into Koksar and Sissu.',
+        'Trekking above Tosh toward Kutla and Tosh waterfalls.',
+      ],
+      unexpectedExperiences: [
+        'Discovering quiet offbeat spots like Shambhala and Sethan Valley beyond standard tourist lists.',
+      ],
+      peopleIMet: [
+        'Fellow solo travellers and hostel guests across Whoopers, Trippy Turtles, and Madpackers.',
+      ],
+      placesILoved: [
+        'Sissu, Sethan Valley, Katagla, Kutla, and Tosh.',
+      ],
+      challenges: [
+        'Long overnight bus legs between Delhi and the mountains paired with packed riding days.',
+      ],
+      lessonsLearned: [
+        'Renting a scooter unlocks valley detours you would never catch on fixed tour schedules.',
+      ],
+      doDifferently: [
+        'Leave an extra unscheduled day in Tosh / Kutla to linger longer without rushing the return.',
+      ],
+    },
+    expenses: {
+      budget: null,
+      items: [
+        { id: 'hp-1', category: 'Flights', unifiedCategory: 'Flights', amount: 15100, details: 'Bengaluru ↔ Delhi round-trip flights' },
+        { id: 'hp-2', category: 'Shopping', unifiedCategory: 'Shopping & Gear', amount: 1350, details: 'Trip shopping & essentials' },
+        { id: 'hp-3', category: 'Food', unifiedCategory: 'Food', amount: 4019, details: 'Meals, cafes, German Bakery & snacks across 10 days' },
+        { id: 'hp-4', category: 'Travel', unifiedCategory: 'Transport & Fuel', amount: 7578, details: 'Overnight buses, scooter rental, fuel, HRTC bus & Delhi transfers' },
+        { id: 'hp-5', category: 'Stay', unifiedCategory: 'Stay & Trek Booking', amount: 2660, details: 'Whoopers Manali, Trippy Turtles Manali, Madpackers Kasol & Whoopers Tosh' },
+        { id: 'hp-6', category: 'Miscellaneous', unifiedCategory: 'Other', amount: 430, details: 'Miscellaneous small trip expenses' },
+      ],
+    },
+    gallery: [
+      {
+        src: '/images/trips/himachal-cover.jpg',
+        caption: 'Mountain pass highway visual placeholder — replace with personal Manali–Leh / Sissu ride photos',
+        location: 'Manali–Leh Highway & Lahaul',
+      },
+      {
+        src: '/images/trips/himachal-waterfall.jpg',
+        caption: 'Parvati Valley waterfall visual placeholder — replace with personal Tosh / Kutla trek photos',
+        location: 'Kutla & Tosh Waterfalls',
+      },
+    ],
+  },
+
+  {
+    slug: 'sikkim-darjeeling-2026',
+    order: 3,
+    tripCode: 'TRIP 03',
+    title: 'Sikkim & Darjeeling Solo Expedition',
+    destination: 'Sikkim & Darjeeling',
+    region: 'Eastern Himalayas (Sikkim & West Bengal)',
+    dateLabel: 'December 20–30, 2026',
+    startDate: '2026-12-20',
+    endDate: '2026-12-30',
+    durationDays: 11,
+    nights: 10,
+    travelStyle: 'Solo Travel',
+    startingLocation: 'Bengaluru → Bagdogra → Gangtok',
+    endingLocation: 'Siliguri → Bagdogra → Bengaluru',
+    mapPin: {
+      lat: 27.3314,
+      lng: 88.6138,
+      xPercent: 69.5,
+      yPercent: 31.8,
+      color: '#58BDCA',
+      label: 'Sikkim & Darjeeling',
+    },
+    coverImage: '/images/trips/sikkim-darjeeling-cover.jpg',
+    shortIntro:
+      'An 11-day solo journey across Gangtok, Lachung, Lachen, Gurudongmar Lake, Yumthang, Zero Point, and Darjeeling — highlighted by a 4 AM marathon at 2,400m and tea with mountaineer Nim Dorjee Sherpa.',
+    tripFacts: [
+      '11 Days / 10 Nights solo journey across Sikkim and Darjeeling',
+      'Explored North Sikkim high-altitude lakes & valleys (Gurudongmar Lake, Yumthang Valley, Zero Point)',
+      'Woke up at 4 AM to attend the Darjeeling Marathon (~2,400m altitude, ~6°C)',
+      'Unexpectedly met mountaineer Nim Dorjee Sherpa and chatted over tea for nearly an hour',
+    ],
+    hostelsAndStays: [
+      'Stays across Gangtok, Lachung, Lachen, Darjeeling, and Siliguri (10 nights)',
+    ],
+    specialStories: {
+      marathon: {
+        title: '4 AM at the Darjeeling Marathon',
+        altitude: '~2,400 metres',
+        temperature: '~6°C',
+        wakeUp: 'Around 4:00 AM',
+        summary:
+          'Waking up around 4 AM in crisp 6°C mountain air at roughly 2,400 metres altitude to attend the Darjeeling Marathon was a memorable experience of stepping into local energy and doing something completely different while travelling solo.',
+      },
+      sherpaEncounter: {
+        title: 'An Hour Over Tea With Nim Dorjee Sherpa',
+        personName: 'Nim Dorjee Sherpa',
+        achievements: [
+          '14 Everest summits',
+          '3 Manaslu summits',
+          '1 Annapurna summit',
+          '1 Lhotse summit',
+          'Nimsdai was one of his students',
+        ],
+        story:
+          'While walking around Darjeeling near a marathon registration event, I struck up a conversation with a passerby — casually asking whether he was a local. That simple question turned into walking into a cafe for tea and spending nearly an hour listening to his mountaineering journey. Those achievements were shared directly during our conversation — easily one of those unexpected encounters that makes solo travelling irreplaceable.',
+      },
+    },
+    story: [
+      {
+        heading: 'High Valleys & Glacial Lakes of North Sikkim',
+        paragraphs: [
+          'Flying from Bengaluru to Bagdogra on December 20, I spent eleven days moving through Gangtok, Mangan, Lachung, Lachen, Gurudongmar Lake, Yumthang Valley, Zero Point, Temi Tea Estate, Darjeeling, and Siliguri.',
+          'North Sikkim felt vast and elemental — remote villages perched above river gorges, sharp winter cold, and high-altitude expanses around Gurudongmar Lake and Zero Point.',
+        ],
+        image: '/images/trips/gurudongmar-lake.jpg',
+        imageCaption: 'High-altitude glacial lake atmosphere in North Sikkim (placeholder — replace with personal Gurudongmar photos)',
+      },
+      {
+        heading: 'Darjeeling Mornings & Unexpected Conversations',
+        paragraphs: [
+          'Arriving in Darjeeling on December 27 shifted the journey from rugged high passes to misty tea hills and vibrant town mornings. Waking up around 4 AM for the Darjeeling Marathon at roughly 2,400 metres in 6°C chill became an instant highlight.',
+          'Better yet, walking near the marathon registration event led to an unplanned hour over tea with mountaineer Nim Dorjee Sherpa — proving once again why solo travel leaves space for stories you could never schedule.',
+        ],
+        image: '/images/trips/sikkim-darjeeling-cover.jpg',
+        imageCaption: 'Eastern Himalayas at dawn (placeholder — replace with personal Sikkim & Darjeeling photos)',
+      },
+    ],
+    placesVisited: [
+      { name: 'Gangtok', category: 'Sikkim Capital', note: 'Spent multiple nights here as the gateway to North Sikkim and Temi.', lat: 27.3314, lng: 88.6138 },
+      { name: 'Mangan', category: 'North Sikkim', note: 'Mountain town en route into deep North Sikkim.', lat: 27.5097, lng: 88.5326 },
+      { name: 'Lachung', category: 'Alpine Village', note: 'Base village for Yumthang Valley and Zero Point.', lat: 27.689, lng: 88.743 },
+      { name: 'Lachen', category: 'Mountain Village', note: 'Spent two nights here while exploring high-altitude North Sikkim.', lat: 27.7169, lng: 88.5579 },
+      { name: 'Gurudongmar Lake', category: 'High-Altitude Lake', note: 'Iconic high-altitude Himalayan glacial lake.', lat: 28.0258, lng: 88.7097 },
+      { name: 'Yumthang Valley', category: 'Valley', note: 'Wide alpine valley reached from Lachung.', lat: 27.8266, lng: 88.6958 },
+      { name: 'Zero Point', category: 'Snow Frontier', note: 'High-altitude snow viewpoint beyond Yumthang.', lat: 27.912, lng: 88.743 },
+      { name: 'Temi Tea Estate', category: 'Tea Gardens', note: 'Scenic tea slopes in South Sikkim.', lat: 27.2356, lng: 88.4216 },
+      { name: 'Darjeeling', category: 'Hill Town', note: 'Darjeeling Marathon (4 AM, ~2,400m, 6°C) & tea conversation with Nim Dorjee Sherpa.', lat: 27.041, lng: 88.2663 },
+      { name: 'Siliguri', category: 'Foothills Hub', note: 'Final night stop on Dec 29 before flying home from Bagdogra.', lat: 26.7271, lng: 88.3953 },
+    ],
+    itinerary: [
+      { day: 1, date: 'Dec 20, 2026', location: 'Bengaluru → Bagdogra', activities: ['Flight from Bengaluru to Bagdogra'], travelDetails: 'Flight', notes: 'Touchdown in North Bengal to begin the 11-day Eastern Himalayan loop.', photos: [] },
+      { day: 2, date: 'Dec 21, 2026', location: 'Gangtok', activities: ['Arrived and explored Gangtok'], travelDetails: 'Hill road transfer', notes: 'Acclimatising and sorting North Sikkim permits.', photos: [] },
+      { day: 3, date: 'Dec 22, 2026', location: 'Lachung', activities: ['Travelled via Mangan toward Lachung', 'Yumthang / Zero Point sector'], travelDetails: 'Shared mountain cab', notes: 'Steep gorge roads climbing into North Sikkim.', photos: [] },
+      { day: 4, date: 'Dec 23, 2026', location: 'Lachen', activities: ['Transferred to Lachen village'], travelDetails: 'Mountain transfer', notes: 'Quiet cold evening preparing for an early high-altitude push.', photos: [] },
+      { day: 5, date: 'Dec 24, 2026', location: 'Lachen (Gurudongmar Lake)', activities: ['Visited Gurudongmar Lake and returned to Lachen'], travelDetails: 'Mountain vehicle', notes: 'Thin high-altitude air and unforgettable glacial lake scenery.', photos: ['/images/trips/gurudongmar-lake.jpg'] },
+      { day: 6, date: 'Dec 25, 2026', location: 'Gangtok', activities: ['Returned to Gangtok'], travelDetails: 'Mountain road return', notes: 'Back in Gangtok after the North Sikkim circuit.', photos: [] },
+      { day: 7, date: 'Dec 26, 2026', location: 'Gangtok (Temi Tea Estate)', activities: ['Explored around Gangtok & Temi Tea Estate'], travelDetails: 'Bike rental / local travel', notes: 'Riding through quiet hill roads and tea slopes.', photos: [] },
+      { day: 8, date: 'Dec 27, 2026', location: 'Darjeeling', activities: ['Travelled to Darjeeling', 'Walked around town near marathon registration and met Nim Dorjee Sherpa for tea'], travelDetails: 'Intercity hill transport', notes: 'Spent nearly an hour over tea chatting with Nim Dorjee Sherpa.', photos: [] },
+      { day: 9, date: 'Dec 28, 2026', location: 'Darjeeling', activities: ['Woke up around 4 AM to attend the Darjeeling Marathon (~2,400m, ~6°C)', 'Explored Darjeeling'], travelDetails: 'On foot / local transit', notes: '4 AM start in 6°C mountain air at ~2,400 metres.', photos: ['/images/trips/sikkim-darjeeling-cover.jpg'] },
+      { day: 10, date: 'Dec 29, 2026', location: 'Siliguri', activities: ['Descended from Darjeeling to Siliguri'], travelDetails: 'Hill descent', notes: 'Final evening in the foothills.', photos: [] },
+      { day: 11, date: 'Dec 30, 2026', location: 'Bagdogra → Bengaluru', activities: ['Flight from Bagdogra back to Bengaluru'], travelDetails: 'Flight', notes: 'Returned home with 11 days of Himalayan memories.', photos: [] },
+    ],
+    personalNotes: {
+      bestMoments: [
+        'Spending nearly an hour over tea with Nim Dorjee Sherpa in Darjeeling.',
+        'Waking up at 4 AM for the Darjeeling Marathon at ~2,400m and ~6°C.',
+        'Standing beside Gurudongmar Lake and Zero Point in North Sikkim.',
+      ],
+      unexpectedExperiences: [
+        'Casually asking a stranger near the marathon registration event if he was a local — and discovering he was mountaineer Nim Dorjee Sherpa (14 Everest summits, 3 Manaslu, 1 Annapurna, 1 Lhotse, and Nimsdai was one of his students).',
+      ],
+      peopleIMet: [
+        'Nim Dorjee Sherpa — tea & an hour-long conversation about mountaineering and life.',
+      ],
+      placesILoved: [
+        'Gurudongmar Lake, Lachung, Lachen, Yumthang Valley, Zero Point, Temi Tea Estate, and Darjeeling.',
+      ],
+      challenges: [
+        'Winter cold and high-altitude routes across North Sikkim plus 4 AM marathon temperatures (~6°C).',
+      ],
+      lessonsLearned: [
+        'Always say hello — a single casual question on a solo trip can turn into your favourite hour of the entire year.',
+      ],
+      doDifferently: [
+        'Keep buffer days around high-altitude North Sikkim legs in case of weather or road delays.',
+      ],
+    },
+    expenses: {
+      budget: null,
+      note: 'The original sightseeing expense was ₹6,210. An additional ₹1,500 was spent on travel to additional viewpoints, bringing the Tours & Sightseeing total to ₹7,710.',
+      items: [
+        { id: 'sk-1', category: 'Flights', unifiedCategory: 'Flights', amount: 19400, details: 'Bengaluru ↔ Bagdogra round-trip flights' },
+        { id: 'sk-2', category: 'Accommodation', unifiedCategory: 'Stay & Trek Booking', amount: 9176, details: '10 nights across Gangtok, Lachung, Lachen, Darjeeling & Siliguri' },
+        {
+          id: 'sk-3',
+          category: 'Tours & Sightseeing',
+          unifiedCategory: 'Sightseeing & Permits',
+          amount: 7710,
+          details: 'Original sightseeing ₹6,210 + ₹1,500 additional viewpoint travel',
+        },
+        { id: 'sk-4', category: 'Shopping & Travel Gear', unifiedCategory: 'Shopping & Gear', amount: 4500, details: 'Winter layers, gear & trip shopping' },
+        { id: 'sk-5', category: 'Local & Intercity Transport', unifiedCategory: 'Transport & Fuel', amount: 4588, details: 'Shared cabs, intercity transfers & local transport' },
+        { id: 'sk-6', category: 'Food & Refreshments', unifiedCategory: 'Food', amount: 4265, details: 'Meals, tea stops & refreshments across 11 days' },
+        { id: 'sk-7', category: 'Fuel & Bike Rental', unifiedCategory: 'Transport & Fuel', amount: 1800, details: 'Bike rental and fuel' },
+        { id: 'sk-8', category: 'Permits', unifiedCategory: 'Sightseeing & Permits', amount: 500, details: 'North Sikkim protected-area travel permits' },
+        { id: 'sk-9', category: 'Unclassified', unifiedCategory: 'Other', amount: 250, details: 'Small unclassified expenses' },
+      ],
+    },
+    gallery: [
+      {
+        src: '/images/trips/sikkim-darjeeling-cover.jpg',
+        caption: 'Eastern Himalayan ridge at dawn visual placeholder — replace with personal Darjeeling/Sikkim photos',
+        location: 'Sikkim & Darjeeling',
+      },
+      {
+        src: '/images/trips/gurudongmar-lake.jpg',
+        caption: 'Glacial high-altitude lake visual placeholder — replace with personal Gurudongmar Lake photos',
+        location: 'Gurudongmar Lake, North Sikkim',
+      },
+    ],
+  },
+];
