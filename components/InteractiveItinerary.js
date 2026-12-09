@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, ChevronDown, Train, FileText, Camera, MapPin } from 'lucide-react';
+import { Calendar, ChevronDown, Train, FileText, Camera, MapPin, BedDouble, Lightbulb } from 'lucide-react';
 
 export default function InteractiveItinerary({ itinerary = [] }) {
   const [expandedDay, setExpandedDay] = useState(0);
@@ -56,15 +56,30 @@ export default function InteractiveItinerary({ itinerary = [] }) {
 
               {isOpen && (
                 <div className="border-t border-white/10 bg-navy-950/50 p-5 sm:p-6 space-y-5">
-                  {item.travelDetails && (
-                    <div className="flex items-start gap-3 rounded-lg border border-white/10 bg-navy-900/80 p-3.5 text-sm">
-                      <Train className="h-4 w-4 text-mountain-400 shrink-0 mt-0.5" />
-                      <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-wider text-skycyan/60">
-                          Travel Details
+                  {(item.travelDetails || item.stay) && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                      {item.travelDetails && (
+                        <div className="flex items-start gap-3 rounded-lg border border-white/10 bg-navy-900/80 p-3.5">
+                          <Train className="h-4 w-4 text-mountain-400 shrink-0 mt-0.5" />
+                          <div>
+                            <div className="text-[11px] font-semibold uppercase tracking-wider text-skycyan/60">
+                              Travel Details
+                            </div>
+                            <div className="text-offwhite mt-0.5">{item.travelDetails}</div>
+                          </div>
                         </div>
-                        <div className="text-offwhite mt-0.5">{item.travelDetails}</div>
-                      </div>
+                      )}
+                      {item.stay && (
+                        <div className="flex items-start gap-3 rounded-lg border border-white/10 bg-navy-900/80 p-3.5">
+                          <BedDouble className="h-4 w-4 text-burnt-400 shrink-0 mt-0.5" />
+                          <div>
+                            <div className="text-[11px] font-semibold uppercase tracking-wider text-skycyan/60">
+                              Stay / Hostel
+                            </div>
+                            <div className="text-offwhite mt-0.5">{item.stay}</div>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -91,6 +106,23 @@ export default function InteractiveItinerary({ itinerary = [] }) {
                         <span>Personal Notes</span>
                       </div>
                       <p className="text-sm leading-relaxed text-offwhite/85">{item.notes}</p>
+                    </div>
+                  )}
+
+                  {item.tips && item.tips.length > 0 && (
+                    <div className="rounded-lg border border-mountain-500/25 bg-navy-900/60 px-4 py-3.5 space-y-2">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-mountain-400">
+                        <Lightbulb className="h-3.5 w-3.5 text-burnt-400" />
+                        <span>Practical Travel Tips</span>
+                      </div>
+                      <ul className="space-y-1 text-xs sm:text-sm text-skycyan/85">
+                        {item.tips.map((tip) => (
+                          <li key={tip} className="flex items-start gap-2">
+                            <span className="mt-2 h-1 w-1 rounded-full bg-mountain-400 shrink-0" />
+                            <span>{tip}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   )}
 
