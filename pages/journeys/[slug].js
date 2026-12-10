@@ -302,10 +302,9 @@ export default function TripDetailPage({ trip, prevTrip, nextTrip, canonicalUrl 
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-mountain-400">
               B. Photo Gallery
             </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl text-white">Visual Memories</h2>
+            <h2 className="font-editorial text-3xl sm:text-4xl text-white">Photo Gallery</h2>
             <p className="text-sm text-skycyan/70">
-              Click any photograph to open full-screen view. Replace placeholder covers anytime by dropping your
-              personal photos into <code className="text-burnt-400">public/images/trips/</code>.
+              Click any photo to view full screen.
             </p>
           </div>
           <PhotoGalleryLightbox photos={trip.gallery} />
