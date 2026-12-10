@@ -31,7 +31,7 @@ export const SITE_PROFILE = {
     { label: '@rohit_hegde1', url: 'https://www.instagram.com/rohit_hegde1/' },
     { label: '@roohittt27', url: 'https://www.instagram.com/roohittt27/' },
   ],
-  profileImage: '/images/uploads/HomeProfile_image.jpeg',
+  profileImage: '/images/profile.jpg',
   aboutParagraphs: [
     "My name is Rohit Hegde. I'm from Karnataka, India. I'm someone who enjoys travelling, exploring unfamiliar places, meeting new people, and experiencing life outside my usual routine.",
     'I have a special connection with mountains, trekking, nature, and road journeys. I enjoy solo travelling because it gives me the freedom to explore at my own pace, meet strangers, make unexpected memories, and figure things out along the way.',
