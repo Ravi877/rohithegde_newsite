@@ -1,5 +1,5 @@
 {
-  "name": "modern-blog",
+  "name": "rohithegde-travel-journal",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,10 +10,7 @@
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.10",
-    "date-fns": "^2.30.0",
-    "gray-matter": "^4.0.3",
     "lucide-react": "^1.88.0",
-    "markdown-it": "^13.0.2",
     "next": "14.0.0",
     "react": "^18",
     "react-dom": "^18"
