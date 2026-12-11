@@ -27,7 +27,7 @@ export default function PhotoGalleryLightbox({ photos = [] }) {
 
   return (
     <>
-      {/* Clean Responsive Photo Grid (2 rows of 5 on desktop, 2 per row on mobile) */}
+      {/* Clean Responsive Photo Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
         {photos.map((photo, idx) => (
           <button
@@ -35,20 +35,16 @@ export default function PhotoGalleryLightbox({ photos = [] }) {
             type="button"
             onClick={() => setActiveIndex(idx)}
             className="group text-left focus:outline-none cursor-pointer"
+            aria-label={`Open photo ${idx + 1}`}
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-white/10 bg-navy-900">
               <img
                 src={photo.src}
-                alt={photo.caption || photo.location || `Photo ${idx + 1}`}
+                alt={`Trip photo ${idx + 1}`}
                 className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-navy-950/0 group-hover:bg-navy-950/15 transition-colors" />
             </div>
-            {photo.location && (
-              <p className="mt-2 text-xs font-medium text-offwhite/85 truncate group-hover:text-burnt-400 transition-colors">
-                {photo.location}
-              </p>
-            )}
           </button>
         ))}
       </div>
@@ -101,17 +97,11 @@ export default function PhotoGalleryLightbox({ photos = [] }) {
           >
             <img
               src={photos[activeIndex].src}
-              alt={photos[activeIndex].caption || 'Fullscreen photo'}
-              className="max-h-[78vh] w-auto rounded-lg object-contain shadow-2xl"
+              alt={`Trip photo ${activeIndex + 1}`}
+              className="max-h-[80vh] w-auto rounded-lg object-contain shadow-2xl"
             />
-            <div className="text-center space-y-1 max-w-xl px-4">
-              <div className="text-xs font-medium text-skycyan/80">
-                {activeIndex + 1} / {photos.length}
-                {photos[activeIndex].location ? ` • ${photos[activeIndex].location}` : ''}
-              </div>
-              {photos[activeIndex].caption && (
-                <p className="text-xs sm:text-sm text-white/85">{photos[activeIndex].caption}</p>
-              )}
+            <div className="text-center text-xs font-medium text-skycyan/80">
+              {activeIndex + 1} / {photos.length}
             </div>
           </div>
         </div>
