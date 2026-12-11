@@ -97,7 +97,6 @@ export const TRIPS = [
           'Once on the trail, everything shifted quickly: steep winter forest climbs, snow under my boots, and pitching into tents where night temperatures dropped to around -5°C to -8°C.',
         ],
         image: '/images/trips/kedarkantha-summit.jpg',
-        imageCaption: '',
       },
       {
         heading: 'Testing Myself at ~12,500 Feet',
@@ -358,7 +357,6 @@ export const TRIPS = [
           'Over the next three days I visited Hidimba Devi Temple, Old Manali, Mall Road, rode through Solang Valley and the Atal Tunnel onto the Manali–Leh Highway into Koksar and Sissu, explored Sethan Valley and the Hampta Pass starting point, and took an HRTC bus up to Rohtang Pass.',
         ],
         image: '/images/trips/himachal-cover.jpg',
-        imageCaption: '',
       },
       {
         heading: 'Parvati Trails, Hostels & Hidden Corners',
@@ -367,7 +365,6 @@ export const TRIPS = [
           'Trekking up toward Kutla and Tosh waterfalls, stopping at German Bakery, and finding quiet spots like Shambhala while staying in Whoopers and Trippy Turtles hostels gave this trip an unforgettable rhythm before heading back via India Gate and Humayun’s Tomb in Delhi.',
         ],
         image: '/images/trips/himachal-waterfall.jpg',
-        imageCaption:,
       },
     ],
     placesVisited: [
@@ -612,7 +609,6 @@ export const TRIPS = [
           'Day 2 was spent exploring Gangtok with fellow travellers from Zostel in a ₹2,500 hired car across roughly 10 local points — though personally I did not find the city sightseeing particularly worthwhile, unexpectedly stumbling into a local government concert in the evening made the day worthwhile. That evening at Zostel, five of us teamed up to book a 3-night / 4-day North Sikkim package (~₹7,500 per person including stays, food, Kala Patthar, and Zero Point).',
         ],
         image: '/images/trips/gurudongmar-lake.jpg',
-        imageCaption: 'High-altitude landscapes of North Sikkim — Kala Patthar & Gurudongmar Lake sector (placeholder — replace with personal photos)',
       },
       {
         heading: 'North Sikkim High Passes, XPulse Ride & Darjeeling',
@@ -621,7 +617,6 @@ export const TRIPS = [
           'On Day 8 I took shared taxis via Deorali taxi stand (₹500) to Darjeeling and checked into Hotel DIP Palace (₹1,500/night) near the railway station. Day 9 brought local street walks, meeting Nim Dorjee Sherpa for an hour of tea and mountaineering stories, a Kanchenjunga sunset, and lively night markets — followed on Day 10 by running the 3 km marathon at 7 AM in ~6°C before travelling down to Siliguri (₹400, Hotel Saluja at ₹1,000/night) and taking a Rapido bike taxi to Bagdogra Airport on Day 11.',
         ],
         image: '/images/trips/sikkim-darjeeling-cover.jpg',
-        imageCaption: 'Eastern Himalayas & Darjeeling hills (placeholder — replace with personal photos)',
       },
     ],
     placesVisited: [

@@ -221,17 +221,14 @@ export default function TripDetailPage({ trip, prevTrip, nextTrip, canonicalUrl 
                 ))}
               </div>
               {chapter.image && (
-                <figure className="pt-2 space-y-2">
+                <figure className="pt-2">
                   <div className="overflow-hidden rounded-xl border border-navy-900/10 shadow-lg">
                     <img
                       src={chapter.image}
-                      alt={chapter.imageCaption || trip.destination}
+                      alt={chapter.heading || trip.destination}
                       className="w-full aspect-[16/9] object-cover"
                     />
                   </div>
-                  {chapter.imageCaption && (
-                    <figcaption className="text-xs text-slateInk/80 italic">{chapter.imageCaption}</figcaption>
-                  )}
                 </figure>
               )}
             </div>
