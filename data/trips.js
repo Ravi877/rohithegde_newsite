@@ -97,7 +97,7 @@ export const TRIPS = [
           'Once on the trail, everything shifted quickly: steep winter forest climbs, snow under my boots, and pitching into tents where night temperatures dropped to around -5°C to -8°C.',
         ],
         image: '/images/trips/kedarkantha-summit.jpg',
-        imageCaption: 'High snow ridge near ~12,500 ft in winter sunlight (placeholder cover — replace with personal trek photo)',
+        imageCaption: '',
       },
       {
         heading: 'Testing Myself at ~12,500 Feet',
@@ -358,7 +358,7 @@ export const TRIPS = [
           'Over the next three days I visited Hidimba Devi Temple, Old Manali, Mall Road, rode through Solang Valley and the Atal Tunnel onto the Manali–Leh Highway into Koksar and Sissu, explored Sethan Valley and the Hampta Pass starting point, and took an HRTC bus up to Rohtang Pass.',
         ],
         image: '/images/trips/himachal-cover.jpg',
-        imageCaption: 'High mountain roads across Himachal Pradesh (placeholder cover — replace with personal ride photos)',
+        imageCaption: '',
       },
       {
         heading: 'Parvati Trails, Hostels & Hidden Corners',
@@ -367,7 +367,7 @@ export const TRIPS = [
           'Trekking up toward Kutla and Tosh waterfalls, stopping at German Bakery, and finding quiet spots like Shambhala while staying in Whoopers and Trippy Turtles hostels gave this trip an unforgettable rhythm before heading back via India Gate and Humayun’s Tomb in Delhi.',
         ],
         image: '/images/trips/himachal-waterfall.jpg',
-        imageCaption: 'Parvati Valley pine trails & mountain waterfalls (placeholder — replace with personal Tosh/Kutla photos)',
+        imageCaption:,
       },
     ],
     placesVisited: [
