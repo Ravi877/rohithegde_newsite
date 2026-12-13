@@ -38,7 +38,7 @@ export default function TripDetailPage({ trip, prevTrip, nextTrip, canonicalUrl 
       description={trip.shortIntro}
       canonicalUrl={canonicalUrl}
       ogImage={trip.ogImage}
-      ogImageAlt={trip.coverAlt || trip.destination}
+      ogImageAlt={trip.destination}
       ogType="article"
     >
       {/* HERO COVER */}
@@ -46,7 +46,7 @@ export default function TripDetailPage({ trip, prevTrip, nextTrip, canonicalUrl 
         <img
           {...getResponsiveImageProps(trip.coverImage)}
           sizes="100vw"
-          alt={trip.coverAlt || trip.destination}
+          alt={trip.destination}
           loading="eager"
           fetchPriority="high"
           decoding="async"
@@ -238,7 +238,7 @@ export default function TripDetailPage({ trip, prevTrip, nextTrip, canonicalUrl 
                     <img
                       {...getResponsiveImageProps(chapter.image)}
                       sizes="(max-width: 768px) 100vw, 800px"
-                      alt={chapter.imageAlt || chapter.heading || trip.destination}
+                      alt={chapter.heading || trip.destination}
                       loading="lazy"
                       decoding="async"
                       className="w-full aspect-[16/9] object-cover"

@@ -14,7 +14,7 @@ export default function TripCard({ trip }) {
         <img
           {...coverProps}
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          alt={trip.coverAlt || trip.destination}
+          alt={trip.destination}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"

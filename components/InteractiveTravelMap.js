@@ -169,7 +169,7 @@ export default function InteractiveTravelMap({ trips }) {
             <img
               {...getResponsiveImageProps(selectedTrip.coverImage)}
               sizes="(max-width: 1024px) 100vw, 42vw"
-              alt={selectedTrip.coverAlt || selectedTrip.destination}
+              alt={selectedTrip.destination}
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover"

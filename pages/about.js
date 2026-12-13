@@ -34,7 +34,7 @@ export default function AboutPage() {
                 <img
                   {...portraitProps}
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  alt="Portrait of Rohit Hegde"
+                  alt={SITE_PROFILE.ownerName}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"

@@ -122,14 +122,13 @@ export default function PhotoGalleryLightbox({ photos = [], tripName = 'Mountain
         {photos.map((photo, idx) => {
           const responsiveProps = getResponsiveImageProps(photo.src);
           const thumbSrc = getThumbnailSrc(photo.src);
-          const altText = photo.alt || `${tripName} photograph ${idx + 1}`;
           return (
             <button
               key={`${photo.src}-${idx}`}
               type="button"
               onClick={() => setActiveIndex(idx)}
               className="group text-left focus:outline-none cursor-pointer"
-              aria-label={`View photo ${idx + 1} of ${photos.length}: ${altText}`}
+              aria-label={`Open photo ${idx + 1}`}
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-white/10 bg-navy-900">
                 <img
@@ -138,7 +137,7 @@ export default function PhotoGalleryLightbox({ photos = [], tripName = 'Mountain
                   sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 19vw"
                   width={responsiveProps.width}
                   height={responsiveProps.height}
-                  alt={altText}
+                  alt={`Trip photo ${idx + 1}`}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
@@ -220,15 +219,12 @@ export default function PhotoGalleryLightbox({ photos = [], tripName = 'Mountain
               key={activePhoto.src}
               {...activeImgProps}
               sizes="95vw"
-              alt={activePhoto.alt || `${tripName} photograph ${activeIndex + 1}`}
+              alt={`Trip photo ${activeIndex + 1}`}
               decoding="async"
               draggable={false}
               className="max-h-[78vh] w-auto max-w-full rounded-lg object-contain shadow-2xl transition-opacity duration-200 select-none"
             />
-            <div className="text-center space-y-1 px-4">
-              {activePhoto.alt && (
-                <p className="text-xs sm:text-sm text-offwhite/85 max-w-2xl">{activePhoto.alt}</p>
-              )}
+            <div className="text-center px-4">
               <p className="text-[11px] font-medium text-skycyan/70">
                 {activeIndex + 1} / {photos.length} • Use arrow keys or swipe left / right
               </p>
