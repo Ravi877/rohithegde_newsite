@@ -1,6 +1,14 @@
 import fs from 'fs';
 import path from 'path';
-import sharp from 'sharp';
+
+// Optional local utility dependency: run `npm install --no-save sharp` before executing this script.
+let sharp;
+try {
+  ({ default: sharp } = await import('sharp'));
+} catch {
+  console.error('Missing `sharp`. Run `npm install --no-save sharp` locally before running optimize-images.mjs.');
+  process.exit(1);
+}
 
 const root = process.cwd();
 const imagesRoot = path.join(root, 'public', 'images');
