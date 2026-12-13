@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Calendar, Clock, MapPin, Navigation, Wallet, ArrowUpRight } from 'lucide-react';
 import { computeTripExpenseSummary, formatINR } from '../lib/trips';
+import { getResponsiveImageProps } from '../lib/media';
 
 export default function InteractiveTravelMap({ trips }) {
   const [selectedSlug, setSelectedSlug] = useState(trips[0]?.slug || '');
@@ -166,8 +167,11 @@ export default function InteractiveTravelMap({ trips }) {
         <div className="lg:col-span-5 rounded-xl border border-mountain-500/25 bg-navy-800/80 overflow-hidden shadow-2xl">
           <div className="relative aspect-[16/10] w-full overflow-hidden">
             <img
-              src={selectedTrip.coverImage}
-              alt={selectedTrip.destination}
+              {...getResponsiveImageProps(selectedTrip.coverImage)}
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              alt={selectedTrip.coverAlt || selectedTrip.destination}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-transparent" />

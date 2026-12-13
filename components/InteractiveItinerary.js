@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Calendar, ChevronDown, Train, FileText, Camera, MapPin, BedDouble, Lightbulb } from 'lucide-react';
+import { getResponsiveImageProps } from '../lib/media';
 
 export default function InteractiveItinerary({ itinerary = [] }) {
   const [expandedDay, setExpandedDay] = useState(0);
@@ -136,8 +137,11 @@ export default function InteractiveItinerary({ itinerary = [] }) {
                         {item.photos.map((photoSrc, pIdx) => (
                           <div key={pIdx} className="overflow-hidden rounded-lg border border-white/10">
                             <img
-                              src={photoSrc}
-                              alt={`${item.location} Day ${item.day}`}
+                              {...getResponsiveImageProps(photoSrc)}
+                              sizes="(max-width: 640px) 100vw, 420px"
+                              alt={`${item.location} — Day ${item.day}`}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full aspect-[16/10] object-cover"
                             />
                           </div>

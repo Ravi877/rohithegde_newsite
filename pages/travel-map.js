@@ -8,6 +8,9 @@ export default function TravelMapPage({ trips }) {
     <Layout
       title="Travel Map | Rohit Hegde"
       description="Interactive Himalayan and India travel map showcasing Rohit Hegde's journeys in Uttarakhand, Himachal Pradesh, and Sikkim & Darjeeling."
+      canonicalUrl="https://rohithegde.in/travel-map/"
+      ogImage="/images/og/home.jpg"
+      ogImageAlt="Interactive India mountain travel map by Rohit Hegde"
     >
       <section className="border-b border-mountain-500/20 bg-navy-950 py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-4">

@@ -19,6 +19,8 @@ import Layout from '../../components/Layout';
 import InteractiveItinerary from '../../components/InteractiveItinerary';
 import ExpenseDashboard from '../../components/ExpenseDashboard';
 import PhotoGalleryLightbox from '../../components/PhotoGalleryLightbox';
+import PlanningSection from '../../components/PlanningSection';
+import { getResponsiveImageProps } from '../../lib/media';
 import {
   computeTripExpenseSummary,
   formatINR,
@@ -35,12 +37,19 @@ export default function TripDetailPage({ trip, prevTrip, nextTrip, canonicalUrl 
       title={`${trip.destination} | Rohit Hegde`}
       description={trip.shortIntro}
       canonicalUrl={canonicalUrl}
+      ogImage={trip.ogImage}
+      ogImageAlt={trip.coverAlt || trip.destination}
+      ogType="article"
     >
       {/* HERO COVER */}
       <section className="relative min-h-[72vh] flex items-end pb-14 pt-28 overflow-hidden bg-navy-950 border-b border-mountain-500/20">
         <img
-          src={trip.coverImage}
-          alt={trip.destination}
+          {...getResponsiveImageProps(trip.coverImage)}
+          sizes="100vw"
+          alt={trip.coverAlt || trip.destination}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-900/60 to-navy-900/25" />
@@ -80,7 +89,7 @@ export default function TripDetailPage({ trip, prevTrip, nextTrip, canonicalUrl 
       {/* SECTION QUICK-JUMP BAR */}
       <nav className="sticky top-20 z-30 border-b border-mountain-500/20 bg-navy-950/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 py-3.5 text-xs font-bold uppercase tracking-[0.13em] text-skycyan/80">
+          <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap sm:overflow-visible items-center gap-x-6 gap-y-2 py-3.5 text-xs font-bold uppercase tracking-[0.13em] text-skycyan/80 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <a href="#overview" className="hover:text-burnt-400 whitespace-nowrap transition-colors">
               Overview
             </a>
@@ -101,6 +110,9 @@ export default function TripDetailPage({ trip, prevTrip, nextTrip, canonicalUrl 
             </a>
             <a href="#notes" className="hover:text-burnt-400 whitespace-nowrap transition-colors">
               Personal Notes
+            </a>
+            <a href="#plan" className="hover:text-burnt-400 whitespace-nowrap transition-colors">
+              Planning This Trip?
             </a>
           </div>
         </div>
@@ -224,8 +236,11 @@ export default function TripDetailPage({ trip, prevTrip, nextTrip, canonicalUrl 
                 <figure className="pt-2">
                   <div className="overflow-hidden rounded-xl border border-navy-900/10 shadow-lg">
                     <img
-                      src={chapter.image}
-                      alt={chapter.heading || trip.destination}
+                      {...getResponsiveImageProps(chapter.image)}
+                      sizes="(max-width: 768px) 100vw, 800px"
+                      alt={chapter.imageAlt || chapter.heading || trip.destination}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full aspect-[16/9] object-cover"
                     />
                   </div>
@@ -304,7 +319,7 @@ export default function TripDetailPage({ trip, prevTrip, nextTrip, canonicalUrl 
               Click any photo to view full screen.
             </p>
           </div>
-          <PhotoGalleryLightbox photos={trip.gallery} />
+          <PhotoGalleryLightbox photos={trip.gallery} tripName={trip.destination} />
         </div>
       </section>
 
@@ -431,6 +446,9 @@ export default function TripDetailPage({ trip, prevTrip, nextTrip, canonicalUrl 
           </div>
         </div>
       </section>
+
+      {/* PLANNING THIS TRIP? */}
+      <PlanningSection trip={trip} expenseSummary={expenseSummary} />
 
       {/* PREV / NEXT JOURNEY NAVIGATION */}
       <section className="py-12 bg-navy-950">

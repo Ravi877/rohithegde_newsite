@@ -20,6 +20,9 @@ export default function MyJourneysPage({ trips }) {
     <Layout
       title="My Journeys | Rohit Hegde"
       description="All mountain treks and solo journeys — Kedarkantha, Himachal Pradesh, and Sikkim & Darjeeling."
+      canonicalUrl="https://rohithegde.in/journeys/"
+      ogImage="/images/og/home.jpg"
+      ogImageAlt="Rohit Hegde Himalayan travel archive"
     >
       <section className="border-b border-mountain-500/20 bg-navy-950 py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">

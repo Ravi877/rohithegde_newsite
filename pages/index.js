@@ -7,10 +7,15 @@ import { SITE_PROFILE } from '../data/trips';
 import { computeOverallDashboard, formatINR, getAllTripsChronological } from '../lib/trips';
 
 export default function Home({ trips, dashboard }) {
+  const destinationSummary = dashboard.perTrip.map((t) => t.destination).join(' · ');
+
   return (
     <Layout
       title={SITE_PROFILE.siteTitle}
       description="Hello, I'm Rohit. Collecting mountains, memories and stories, one journey at a time."
+      canonicalUrl="https://rohithegde.in/"
+      ogImage="/images/og/home.jpg"
+      ogImageAlt="Rohit Hegde — Himalayan Travel Journal"
     >
       {/* 1. ILLUSTRATED HIMALAYAN MOUNTAIN HERO (Inspired by attached screenshot) */}
       <MountainHeroIllustration />
@@ -38,7 +43,7 @@ export default function Home({ trips, dashboard }) {
               <div className="font-editorial text-4xl sm:text-5xl text-white">
                 {dashboard.totalDays}
               </div>
-              <p className="text-xs text-skycyan/65">9 + 10 + 11 days on the road</p>
+              <p className="text-xs text-skycyan/65">{dashboard.dayBreakdown} days on the road</p>
             </div>
 
             <div className="space-y-1">
@@ -60,7 +65,7 @@ export default function Home({ trips, dashboard }) {
               <div className="font-editorial text-4xl sm:text-5xl text-white">
                 {formatINR(dashboard.totalExpenditure)}
               </div>
-              <p className="text-xs text-skycyan/65">Tracked across all 3 trips</p>
+              <p className="text-xs text-skycyan/65">Tracked across all {dashboard.numberOfTrips} {dashboard.numberOfTrips === 1 ? 'trip' : 'trips'}</p>
             </div>
           </div>
         </div>
@@ -76,11 +81,12 @@ export default function Home({ trips, dashboard }) {
                 <span>My Journeys</span>
               </div>
               <h2 className="font-editorial text-3xl sm:text-5xl font-medium text-navy-900 leading-tight">
-                Three Himalayan Chapters So Far
+                {dashboard.tripCountWord} {dashboard.numberOfTrips === 1 ? 'Travel Chapter' : 'Travel Chapters'} So Far
               </h2>
               <p className="text-sm sm:text-base text-slateInk leading-relaxed">
-                From sub-zero snow tents in Kedarkantha to scooter rides through Himachal passes and unexpected tea
-                conversations in Darjeeling.
+                {destinationSummary} — {dashboard.numberOfTrips}{' '}
+                {dashboard.numberOfTrips === 1 ? 'logged expedition' : 'logged expeditions'} spanning{' '}
+                {dashboard.totalDays} days and {dashboard.uniquePlacesCount} documented places.
               </p>
             </div>
 
@@ -116,8 +122,7 @@ export default function Home({ trips, dashboard }) {
                 Explore the Travel Map
               </h3>
               <p className="text-sm text-skycyan/75 leading-relaxed">
-                Click markers across Uttarakhand, Himachal Pradesh, and Sikkim &amp; Darjeeling to inspect routes,
-                dates, and stops explored.
+                Click markers across {destinationSummary} to inspect routes, dates, and stops explored.
               </p>
               <div className="pt-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-burnt-500">
                 <span>Open Travel Map</span>

@@ -1,17 +1,22 @@
 import Link from 'next/link';
 import { ArrowRight, Calendar, Clock, MapPin, Wallet } from 'lucide-react';
 import { computeTripExpenseSummary, formatINR } from '../lib/trips';
+import { getResponsiveImageProps } from '../lib/media';
 
 export default function TripCard({ trip }) {
   const expenseSummary = computeTripExpenseSummary(trip);
+  const coverProps = getResponsiveImageProps(trip.coverImage);
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-mountain-500/20 bg-navy-800/75 transition-all duration-300 hover:border-burnt-500/70 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(6,21,43,0.5)]">
       {/* Cover Photograph */}
       <Link href={`/journeys/${trip.slug}`} className="relative aspect-[16/10] w-full overflow-hidden block">
         <img
-          src={trip.coverImage}
-          alt={trip.destination}
+          {...coverProps}
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          alt={trip.coverAlt || trip.destination}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent" />

@@ -31,7 +31,7 @@ export const SITE_PROFILE = {
     { label: '@rohit_hegde1', url: 'https://www.instagram.com/rohit_hegde1/' },
     { label: '@roohittt27', url: 'https://www.instagram.com/roohittt27/' },
   ],
-  profileImage: '/images/profile.jpg',
+  profileImage: '/images/profile.webp',
   aboutParagraphs: [
     "My name is Rohit Hegde. I'm from Karnataka, India. I'm someone who enjoys travelling, exploring unfamiliar places, meeting new people, and experiencing life outside my usual routine.",
     'I have a special connection with mountains, trekking, nature, and road journeys. I enjoy solo travelling because it gives me the freedom to explore at my own pace, meet strangers, make unexpected memories, and figure things out along the way.',
@@ -74,7 +74,9 @@ export const TRIPS = [
       color: '#F27D42',
       label: 'Kedarkantha / Uttarakhand',
     },
-    coverImage: '/images/trips/kedarkantha-cover.jpg',
+    coverImage: '/images/trips/kedarkantha-cover.webp',
+    coverAlt: 'Trekkers holding an orange Kedarkantha 12,500 ft summit banner on a rocky mountain peak under clear blue sky',
+    ogImage: '/images/og/kedarkantha-december-2025.jpg',
     shortIntro:
       'My first solo mountain adventure and first flight experience — trekking to ~12,500 ft in freezing -5°C to -8°C snow and camping under Himalayan winter skies.',
     tripFacts: [
@@ -96,7 +98,8 @@ export const TRIPS = [
           'December 13–21, 2025 marked my first solo mountain adventure — and also my very first flight experience, flying from Bengaluru to Dehradun before heading into the Garhwal hills toward Sankri for the Kedarkantha group trek.',
           'Once on the trail, everything shifted quickly: steep winter forest climbs, snow under my boots, and pitching into tents where night temperatures dropped to around -5°C to -8°C.',
         ],
-        image: '/images/trips/kedarkantha-summit.jpg',
+        image: '/images/trips/kedarkantha-summit.webp',
+        imageAlt: 'Layered Himalayan mountain ridges bathed in golden sunrise mist and sunbeams',
       },
       {
         heading: 'Testing Myself at ~12,500 Feet',
@@ -180,7 +183,7 @@ export const TRIPS = [
         activities: ['Trek day 3 — reached approximately 12,500 ft', 'Experienced breathlessness at altitude'],
         travelDetails: 'On foot (Summit push & descent to camp)',
         notes: 'Steepest mental and physical test at altitude — breathlessness made every step deliberate.',
-        photos: ['/images/trips/kedarkantha-summit.jpg'],
+        photos: ['/images/trips/kedarkantha-summit.webp'],
       },
       {
         day: 6,
@@ -298,16 +301,46 @@ export const TRIPS = [
       ],
     },
     gallery: [
-      { src: '/images/gallery/ked-img1.jpg' },
-      { src: '/images/gallery/ked-img2.jpg' },
-      { src: '/images/gallery/ked-img3.jpg' },
-      { src: '/images/gallery/ked-img4.jpg' },
-      { src: '/images/gallery/ked-img5.jpg' },
-      { src: '/images/gallery/ked-img6.jpg' },
-      { src: '/images/gallery/ked-img7.jpg' },
-      { src: '/images/gallery/ked-img8.jpg' },
-      { src: '/images/gallery/ked-img9.jpg' },
-      { src: '/images/gallery/ked-img10.jpg' },
+      {
+        src: '/images/gallery/ked-img1.webp',
+        alt: 'Row of yellow and blue dome tents pitched on a sunlit mountain clearing framed by tall pine trees and distant ridges',
+      },
+      {
+        src: '/images/gallery/ked-img2.webp',
+        alt: 'Trekkers with backpacks hiking down a rocky mountain ridge overlooking misty valleys at sunrise',
+      },
+      {
+        src: '/images/gallery/ked-img3.webp',
+        alt: 'Silhouetted tall pine treetops against hazy mountain ridges and wispy blue sky',
+      },
+      {
+        src: '/images/gallery/ked-img4.webp',
+        alt: 'Pastel pink twilight sky above dark mountain silhouettes and a sea of valley clouds',
+      },
+      {
+        src: '/images/gallery/ked-img5.webp',
+        alt: 'Packed winter trekking gear spread on a bed including puffer jackets, black gloves, thermal pants, sunglasses, and snacks',
+      },
+      {
+        src: '/images/gallery/ked-img6.webp',
+        alt: 'Trekkers standing on a grassy alpine slope overlooking sunlit golden meadows and layered Himalayan ridges',
+      },
+      {
+        src: '/images/gallery/ked-img7.webp',
+        alt: 'Morning sunbeams cutting across misty layered Himalayan valleys at sunrise',
+      },
+      {
+        src: '/images/gallery/ked-img8.webp',
+        alt: 'Four red A-frame trekker tents lined up on a ridge before an orange-glowing sunrise horizon',
+      },
+      {
+        src: '/images/gallery/ked-img9.webp',
+        alt: 'Colourful Tibetan prayer flags strung from a wooden pole fluttering against a deep blue sky and mountain valley',
+      },
+      {
+        src: '/images/gallery/ked-img10.webp',
+        alt: 'Wide hillside campsite dotted with orange, yellow, and cream expedition tents overlooking hazy mountain ranges',
+      },
     ],
   },
 
@@ -334,7 +367,9 @@ export const TRIPS = [
       color: '#58BDCA',
       label: 'Himachal Pradesh (Manali • Kasol • Tosh)',
     },
-    coverImage: '/images/trips/himachal-cover.jpg',
+    coverImage: '/images/trips/himachal-cover.webp',
+    coverAlt: 'Hillside guesthouses nestled beneath pine slopes and cloud-wrapped snow peaks in Tosh',
+    ogImage: '/images/og/himachal-pradesh-2026.jpg',
     shortIntro:
       'A 10-day solo journey exploring Manali, Kasol, and Tosh — riding a rented scooter across mountain passes, trekking to waterfalls, and living out of hostels.',
     tripFacts: [
@@ -356,7 +391,8 @@ export const TRIPS = [
           'This 10-day solo trip began with a flight to Delhi, a stop at Akshardham, and an overnight bus up to Manali. Arriving in the hills on May 30, I rented a scooter — giving myself complete freedom to move at my own pace.',
           'Over the next three days I visited Hidimba Devi Temple, Old Manali, Mall Road, rode through Solang Valley and the Atal Tunnel onto the Manali–Leh Highway into Koksar and Sissu, explored Sethan Valley and the Hampta Pass starting point, and took an HRTC bus up to Rohtang Pass.',
         ],
-        image: '/images/trips/himachal-cover.jpg',
+        image: '/images/trips/himachal-cover.webp',
+        imageAlt: 'Hillside guesthouses nestled beneath pine slopes and cloud-wrapped snow peaks in Tosh',
       },
       {
         heading: 'Parvati Trails, Hostels & Hidden Corners',
@@ -364,7 +400,8 @@ export const TRIPS = [
           'From June 2 onward, the journey shifted into Parvati Valley — checking into Madpackers Hostel in Kasol, walking into Katagla, exploring Kasol market and waterfalls, and heading up to Tosh via Kalga Dam.',
           'Trekking up toward Kutla and Tosh waterfalls, stopping at German Bakery, and finding quiet spots like Shambhala while staying in Whoopers and Trippy Turtles hostels gave this trip an unforgettable rhythm before heading back via India Gate and Humayun’s Tomb in Delhi.',
         ],
-        image: '/images/trips/himachal-waterfall.jpg',
+        image: '/images/trips/himachal-waterfall.webp',
+        imageAlt: 'Tall evergreen pine trees framed against snow-dusted Himalayan peaks and clouds',
       },
     ],
     placesVisited: [
@@ -409,7 +446,7 @@ export const TRIPS = [
         ],
         travelDetails: 'Rented scooter along Manali–Leh Highway',
         notes: 'Huge riding day — crossing through Atal Tunnel on a scooter into Lahaul.',
-        photos: ['/images/trips/himachal-cover.jpg'],
+        photos: ['/images/trips/himachal-cover.webp'],
       },
       {
         day: 3,
@@ -454,7 +491,7 @@ export const TRIPS = [
         activities: ['Trek towards Kutla and Tosh waterfalls'],
         travelDetails: 'On foot',
         notes: 'Pine forests, mountain streams, and waterfall trails above Tosh.',
-        photos: ['/images/trips/himachal-waterfall.jpg'],
+        photos: ['/images/trips/himachal-waterfall.webp'],
       },
       {
         day: 8,
@@ -520,20 +557,62 @@ export const TRIPS = [
       ],
     },
     gallery: [
-      { src: '/images/gallery/hp-img1.jpg' },
-      { src: '/images/gallery/hp-img2.jpg' },
-      { src: '/images/gallery/hp-img3.jpg' },
-      { src: '/images/gallery/hp-img4.jpg' },
-      { src: '/images/gallery/hp-img5.jpg' },
-      { src: '/images/gallery/hp-img6.jpg' },
-      { src: '/images/gallery/hp-img7.jpg' },
-      { src: '/images/gallery/hp-img8.jpg' },
-      { src: '/images/gallery/hp-img9.jpg' },
-      { src: '/images/gallery/hp-img10.jpg' },
-      { src: '/images/gallery/hp-img11.jpg' },
-      { src: '/images/gallery/hp-img12.jpg' },
-      { src: '/images/gallery/hp-img13.jpg' },
-      { src: '/images/gallery/hp-img14.jpg' },
+      {
+        src: '/images/gallery/hp-img1.webp',
+        alt: 'Boulder-strewn mountain river flowing beside a dense deodar pine forest with snow peaks behind',
+      },
+      {
+        src: '/images/gallery/hp-img2.webp',
+        alt: 'Village guesthouses on a lush green Himachal hillside below cloud-covered snow peaks',
+      },
+      {
+        src: '/images/gallery/hp-img3.webp',
+        alt: 'Concrete road bridge spanning a rocky mountain river surrounded by steep pine-forested slopes',
+      },
+      {
+        src: '/images/gallery/hp-img4.webp',
+        alt: 'Tall pine trees framed against jagged snow-patched Himalayan peaks and white clouds',
+      },
+      {
+        src: '/images/gallery/hp-img5.webp',
+        alt: 'Steep dark rocky mountain cliff looming above a hydro barrage structure, lush greenery, and parked vehicles',
+      },
+      {
+        src: '/images/gallery/hp-img6.webp',
+        alt: 'Elevated mountain water reservoir dam surrounded by dense pine hills and dramatic clouds',
+      },
+      {
+        src: '/images/gallery/hp-img7.webp',
+        alt: 'Colourful Himachal hillside town homes overlooking green valleys and distant snow peaks',
+      },
+      {
+        src: '/images/gallery/hp-img8.webp',
+        alt: 'Cozy hostel cafe interior decorated with Tibetan prayer flags, woven floor rugs, bolsters, low tables, and colourful wall art',
+      },
+      {
+        src: '/images/gallery/hp-img9.webp',
+        alt: 'Two-storey hostel building with wooden-framed windows, balcony railing, and orange daylilies blooming in front of pine hills',
+      },
+      {
+        src: '/images/gallery/hp-img10.webp',
+        alt: 'Three arched tin-and-tarpaulin mountain shelter huts set against snow-capped Himalayan peaks and pine ridges',
+      },
+      {
+        src: '/images/gallery/hp-img11.webp',
+        alt: 'Fluffy black, tan, and white mountain dog standing on a concrete path beside lush hillside greenery',
+      },
+      {
+        src: '/images/gallery/hp-img12.webp',
+        alt: 'Rider on a motorcycle cruising along a winding paved Himachal mountain road lined with lush green trees',
+      },
+      {
+        src: '/images/gallery/hp-img13.webp',
+        alt: 'Hot stuffed paratha with chutney and a blue mug of chai served at a sunny outdoor mountain cafe',
+      },
+      {
+        src: '/images/gallery/hp-img14.webp',
+        alt: 'Dusk settling over hillside houses in a green mountain valley beneath misty snow peaks and blue-grey clouds',
+      },
     ],
   },
 
@@ -544,9 +623,9 @@ export const TRIPS = [
     title: 'Solo Sikkim & Darjeeling Trip',
     destination: 'Sikkim & Darjeeling',
     region: 'Gangtok, North Sikkim, Lachen, Lachung, Darjeeling & Siliguri',
-    dateLabel: 'December 20–30, 2026',
-    startDate: '2026-12-20',
-    endDate: '2026-12-30',
+    dateLabel: 'November 20–30, 2026',
+    startDate: '2026-11-20',
+    endDate: '2026-11-30',
     durationDays: 11,
     nights: 10,
     travelStyle: 'Solo Travel',
@@ -560,7 +639,9 @@ export const TRIPS = [
       color: '#58BDCA',
       label: 'Sikkim & Darjeeling',
     },
-    coverImage: '/images/trips/sikkim-darjeeling-cover.jpg',
+    coverImage: '/images/trips/sikkim-darjeeling-cover.webp',
+    coverAlt: 'Snow-covered Himalayan peaks rising above rocky high-altitude terrain in North Sikkim',
+    ogImage: '/images/og/sikkim-darjeeling-2026.jpg',
     shortIntro:
       'An 11-day solo trip starting from Bengaluru across Gangtok, North Sikkim (Kala Patthar, Gurudongmar Lake, Lachen, Lachung, Yumthang Valley, Zero Point), Temi Tea Estate, Darjeeling, and Siliguri.',
     tripFacts: [
@@ -608,7 +689,8 @@ export const TRIPS = [
           'The trip started early from Bengaluru with a 7 AM flight to Kolkata, roughly a 3-hour layover, and a 1 PM connecting flight into Bagdogra around 2:15 PM. From outside the airport, a pre-booked Wizzride Innova Crysta shared cab (₹1,500) took around 6 hours up to Gangtok Mall Road, followed by a 1.5 km walk to Zostel.',
           'Day 2 was spent exploring Gangtok with fellow travellers from Zostel in a ₹2,500 hired car across roughly 10 local points — though personally I did not find the city sightseeing particularly worthwhile, unexpectedly stumbling into a local government concert in the evening made the day worthwhile. That evening at Zostel, five of us teamed up to book a 3-night / 4-day North Sikkim package (~₹7,500 per person including stays, food, Kala Patthar, and Zero Point).',
         ],
-        image: '/images/trips/gurudongmar-lake.jpg',
+        image: '/images/trips/gurudongmar-lake.webp',
+        imageAlt: 'Turquoise glacial water of Gurudongmar Lake reflecting snow-dusted mountains with Tibetan prayer flags on the rocky shore',
       },
       {
         heading: 'North Sikkim High Passes, XPulse Ride & Darjeeling',
@@ -616,7 +698,8 @@ export const TRIPS = [
           'Day 4 to Kala Patthar and Gurudongmar Lake before descending to Lachen for a 3 PM lunch and continuing onward to Lachung (6–7 hours of travel) stood out as one of the biggest days of the trip, followed on Day 5 by Yumthang Valley and Zero Point before returning to Gangtok on Day 6. On Day 7, after shifting to Mustache Hostel near MG Marg, I rented an XPulse motorcycle from Ride On Motor Rentals (₹1,400 + ₹400 fuel) and rode to Temi Tea Estate — easily one of the nicest places I visited.',
           'On Day 8 I took shared taxis via Deorali taxi stand (₹500) to Darjeeling and checked into Hotel DIP Palace (₹1,500/night) near the railway station. Day 9 brought local street walks, meeting Nim Dorjee Sherpa for an hour of tea and mountaineering stories, a Kanchenjunga sunset, and lively night markets — followed on Day 10 by running the 3 km marathon at 7 AM in ~6°C before travelling down to Siliguri (₹400, Hotel Saluja at ₹1,000/night) and taking a Rapido bike taxi to Bagdogra Airport on Day 11.',
         ],
-        image: '/images/trips/sikkim-darjeeling-cover.jpg',
+        image: '/images/trips/sikkim-darjeeling-cover.webp',
+        imageAlt: 'Snow-covered Himalayan peaks rising above rocky high-altitude terrain in North Sikkim',
       },
     ],
     placesVisited: [
@@ -634,7 +717,7 @@ export const TRIPS = [
     itinerary: [
       {
         day: 1,
-        date: 'Day 1',
+        date: 'Nov 20, 2026',
         location: 'Bengaluru → Kolkata → Bagdogra → Gangtok',
         activities: [
           'Took morning flight from Bengaluru at 7 AM to Kolkata (~3-hour layover)',
@@ -654,7 +737,7 @@ export const TRIPS = [
       },
       {
         day: 2,
-        date: 'Day 2',
+        date: 'Nov 21, 2026',
         location: 'Exploring Gangtok',
         activities: [
           'Met fellow travellers at Zostel and booked a car together for local sightseeing (₹2,500)',
@@ -669,7 +752,7 @@ export const TRIPS = [
       },
       {
         day: 3,
-        date: 'Day 3',
+        date: 'Nov 22, 2026',
         location: 'Gangtok → Lachen',
         activities: [
           'Met other travellers at Zostel and formed a 5-person group for North Sikkim',
@@ -690,7 +773,7 @@ export const TRIPS = [
       },
       {
         day: 4,
-        date: 'Day 4',
+        date: 'Nov 23, 2026',
         location: 'Kala Patthar → Gurudongmar Lake → Lachen → Lachung',
         activities: [
           'Travelled up to Kala Patthar and Gurudongmar Lake',
@@ -700,11 +783,11 @@ export const TRIPS = [
         travelDetails: 'North Sikkim shared cab (~6–7 hours total travel time)',
         stay: 'Homestay in Lachung',
         notes: 'One of the major highlight days of the entire trip, surrounded by high-altitude landscapes and stark mountain scenery.',
-        photos: ['/images/trips/gurudongmar-lake.jpg'],
+        photos: ['/images/trips/gurudongmar-lake.webp'],
       },
       {
         day: 5,
-        date: 'Day 5',
+        date: 'Nov 24, 2026',
         location: 'Lachung → Zero Point → Yumthang Valley → Lachung',
         activities: [
           'Left in the morning to explore Zero Point and Yumthang Valley',
@@ -718,7 +801,7 @@ export const TRIPS = [
       },
       {
         day: 6,
-        date: 'Day 6',
+        date: 'Nov 25, 2026',
         location: 'Lachung → Gangtok',
         activities: [
           'Left the Lachung homestay at 8 AM',
@@ -731,7 +814,7 @@ export const TRIPS = [
       },
       {
         day: 7,
-        date: 'Day 7',
+        date: 'Nov 26, 2026',
         location: 'Gangtok → Temi Tea Estate → Gangtok',
         activities: [
           'Checked out from Zostel and shifted to Mustache Hostel near MG Marg',
@@ -745,7 +828,7 @@ export const TRIPS = [
       },
       {
         day: 8,
-        date: 'Day 8',
+        date: 'Nov 27, 2026',
         location: 'Gangtok → Darjeeling',
         activities: [
           'Checked out from Mustache Hostel near Mall Road',
@@ -763,7 +846,7 @@ export const TRIPS = [
       },
       {
         day: 9,
-        date: 'Day 9',
+        date: 'Nov 28, 2026',
         location: 'Exploring Darjeeling',
         activities: [
           'Spent the day walking through the streets of Darjeeling and browsing local shops',
@@ -778,11 +861,11 @@ export const TRIPS = [
           'Darjeeling streets become lively at night, with vendors selling clothes, sweaters, and jackets.',
           'Bargaining is common at night stalls, so negotiate before buying.',
         ],
-        photos: ['/images/trips/sikkim-darjeeling-cover.jpg'],
+        photos: ['/images/trips/sikkim-darjeeling-cover.webp'],
       },
       {
         day: 10,
-        date: 'Day 10',
+        date: 'Nov 29, 2026',
         location: 'Darjeeling → Siliguri',
         activities: [
           'Woke up early and ran the 3 km Darjeeling marathon at 7 AM in approximately 6°C cold',
@@ -801,7 +884,7 @@ export const TRIPS = [
       },
       {
         day: 11,
-        date: 'Day 11',
+        date: 'Nov 30, 2026',
         location: 'Siliguri → Bagdogra → Bengaluru',
         activities: [
           'Left Hotel Saluja in the morning',
@@ -871,16 +954,46 @@ export const TRIPS = [
       ],
     },
     gallery: [
-      { src: '/images/gallery/sik-img1.jpg' },
-      { src: '/images/gallery/sik-img2.jpg' },
-      { src: '/images/gallery/sik-img3.jpg' },
-      { src: '/images/gallery/sik-img4.jpg' },
-      { src: '/images/gallery/sik-img5.jpg' },
-      { src: '/images/gallery/sik-img6.jpg' },
-      { src: '/images/gallery/sik-img7.jpg' },
-      { src: '/images/gallery/sik-img8.jpg' },
-      { src: '/images/gallery/sik-img9.jpg' },
-      { src: '/images/gallery/sik-img10.jpg' },
+      {
+        src: '/images/gallery/sik-img1.webp',
+        alt: 'Snow-covered Himalayan peaks and icy slopes rising above rocky high-altitude terrain under clear blue sky',
+      },
+      {
+        src: '/images/gallery/sik-img2.webp',
+        alt: 'Deep turquoise glacial lake bordered by snow-covered slopes and fluttering Tibetan prayer flags',
+      },
+      {
+        src: '/images/gallery/sik-img3.webp',
+        alt: 'Winding shoreline of a blue high-altitude mountain lake flanked by snow-dusted barren slopes and small groups of visitors',
+      },
+      {
+        src: '/images/gallery/sik-img4.webp',
+        alt: 'Runner jogging along a tree-lined Darjeeling hill road bathed in warm golden morning sunlight',
+      },
+      {
+        src: '/images/gallery/sik-img5.webp',
+        alt: 'Distant snow-capped Kanchenjunga massif rising above layers of blue forested hills',
+      },
+      {
+        src: '/images/gallery/sik-img6.webp',
+        alt: 'Jagged snow-dusted mountain ridge peeking above drifting white morning clouds',
+      },
+      {
+        src: '/images/gallery/sik-img7.webp',
+        alt: 'Illuminated shelves inside a lively Darjeeling bar and cafe displaying bottles, glassware, and a hanging pendant lamp',
+      },
+      {
+        src: '/images/gallery/sik-img8.webp',
+        alt: 'Terraced green tea plantation slopes overlooking deep mountain valleys and snow peaks in the distance',
+      },
+      {
+        src: '/images/gallery/sik-img9.webp',
+        alt: 'Hikers crossing wide snowy high-altitude terrain toward stark sunlit glacial peaks under a deep blue sky',
+      },
+      {
+        src: '/images/gallery/sik-img10.webp',
+        alt: 'Clear blue mountain river flowing past a sandy pebble bank with rugged orange-brown cliffs and forested hills behind',
+      },
     ],
   },
 ];

@@ -56,6 +56,9 @@ export default function TravelExpensesPage({ dashboard, trips }) {
     <Layout
       title="My Travel Expenses | Rohit Hegde"
       description="Complete INR travel expense dashboard across Kedarkantha, Himachal Pradesh, and Sikkim & Darjeeling."
+      canonicalUrl="https://rohithegde.in/expenses/"
+      ogImage="/images/og/home.jpg"
+      ogImageAlt="Rohit Hegde personal INR travel expenses dashboard"
     >
       {/* Header */}
       <section className="border-b border-mountain-500/20 bg-navy-950 py-14 lg:py-20">

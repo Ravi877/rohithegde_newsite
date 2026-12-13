@@ -4,21 +4,55 @@ import Header from './Header';
 import Footer from './Footer';
 import { SITE_PROFILE } from '../data/trips';
 
-export default function Layout({ children, title, description, canonicalUrl }) {
+const SITE_URL = 'https://rohithegde.in';
+const DEFAULT_DESCRIPTION =
+  'Personal travel journal and mountain adventure archive of Rohit Hegde — Kedarkantha, Himachal Pradesh, Sikkim & Darjeeling.';
+const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og/home.jpg`;
+
+export default function Layout({
+  children,
+  title,
+  description,
+  canonicalUrl,
+  ogImage,
+  ogImageAlt,
+  ogType = 'website',
+}) {
+  const resolvedTitle = title || SITE_PROFILE.siteTitle;
+  const resolvedDescription = description || DEFAULT_DESCRIPTION;
+  const resolvedCanonical = canonicalUrl || `${SITE_URL}/`;
+  const resolvedOgImage = ogImage
+    ? ogImage.startsWith('http')
+      ? ogImage
+      : `${SITE_URL}${ogImage}`
+    : DEFAULT_OG_IMAGE;
+
   return (
     <div className="min-h-screen flex flex-col bg-navy-900 text-offwhite">
       <Head>
-        <title>{title || SITE_PROFILE.siteTitle}</title>
-        <meta
-          name="description"
-          content={
-            description ||
-            'Personal travel journal and mountain adventure archive of Rohit Hegde — Kedarkantha, Himachal Pradesh, Sikkim & Darjeeling.'
-          }
-        />
+        <title>{resolvedTitle}</title>
+        <meta name="description" content={resolvedDescription} />
         <meta name="impact-site-verification" value="ba647499-48ae-4b4f-8e85-69e01bc5a9a5" />
         <link rel="icon" href="/favicon.ico" />
-        {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+        <link rel="canonical" href={resolvedCanonical} />
+
+        {/* Open Graph */}
+        <meta property="og:site_name" content={SITE_PROFILE.ownerName} />
+        <meta property="og:type" content={ogType} />
+        <meta property="og:title" content={resolvedTitle} />
+        <meta property="og:description" content={resolvedDescription} />
+        <meta property="og:url" content={resolvedCanonical} />
+        <meta property="og:image" content={resolvedOgImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={resolvedTitle} />
+        <meta name="twitter:description" content={resolvedDescription} />
+        <meta name="twitter:image" content={resolvedOgImage} />
+        {ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
       </Head>
 
       <Script

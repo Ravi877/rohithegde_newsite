@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Compass, Mail, Mountain } from 'lucide-react';
 import Layout from '../components/Layout';
 import { SITE_PROFILE } from '../data/trips';
+import { getResponsiveImageProps } from '../lib/media';
 
 function InstagramIcon({ className = 'h-3.5 w-3.5' }) {
   return (
@@ -14,10 +15,15 @@ function InstagramIcon({ className = 'h-3.5 w-3.5' }) {
 }
 
 export default function AboutPage() {
+  const portraitProps = getResponsiveImageProps(SITE_PROFILE.profileImage);
+
   return (
     <Layout
       title="About Me | Rohit Hegde"
       description="About Rohit Hegde — solo travelling, trekking, mountains, camping, and exploring local places."
+      canonicalUrl="https://rohithegde.in/about/"
+      ogImage="/images/og/home.jpg"
+      ogImageAlt="Rohit Hegde — Mountain Travel Journal"
     >
       <section className="py-16 lg:py-24 bg-navy-900">
         <div className="max-w-5xl mx-auto px-5 sm:px-8">
@@ -26,8 +32,12 @@ export default function AboutPage() {
             <div className="lg:col-span-5 space-y-5">
               <div className="overflow-hidden rounded-xl border border-mountain-500/30 bg-navy-800 shadow-2xl">
                 <img
-                  src={SITE_PROFILE.profileImage}
-                  alt={SITE_PROFILE.ownerName}
+                  {...portraitProps}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  alt="Portrait of Rohit Hegde"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full aspect-[4/5] object-cover object-top"
                 />
               </div>
